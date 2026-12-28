@@ -604,7 +604,7 @@ this.setState({ trackingLoading: false, trackingError: error.message || 'Could n
 async sendCode() {
  const { mode, name, phone, email, password } = this.state;
  let error = '';
- if (!/^\\S+@\\S+\\.\\S+$/.test(email.trim())) error = 'Enter a valid email address.';
+ if (!/^\S+@\S+\.\S+$/.test(email.trim())) error = 'Enter a valid email address.';
  else if (password.length < 8) error = 'Use a password with at least 8 characters.';
  else if (mode === 'signup' && !name.trim()) error = 'Enter your full name.';
  else if (mode === 'signup' && phone.replace(/\\D/g, '').length < 10) error = 'Enter a valid phone number.';
