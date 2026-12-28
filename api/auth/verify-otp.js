@@ -6,10 +6,10 @@ module.exports = async function handler(req, res) {
   try {
     const body = req.body || {};
     const email = String(body.email || "").trim().toLowerCase();
-    const code = String(body.code || "").replace(/\\D/g, "");
+    const code = String(body.code || "").replace(/\D/g, "");
     const challengeId = String(body.challengeId || "");
     const mode = body.mode === "login" ? "login" : "signup";
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !/^\\d{6}$/.test(code) || !challengeId) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\d{6}$/.test(code) || !challengeId) {
       return json(res, 400, { error: "Enter the six-digit code sent to your email." });
     }
 
