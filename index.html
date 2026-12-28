@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S&amp;I Collections</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Page layout. script.js draws it into #app -->
+<template id="dc">
+<div class="page-box">
+
+<div aria-hidden="true" class="page-box-2">
+<div class="page-box-3">
+<svg width="150" height="106" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" class="page-icon"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg>
+<div class="page-box-4">S&amp;I <em>collections</em></div>
+<div class="page-box-5"><div class="page-box-6"></div></div>
+</div>
+</div>
+
+<header class="header-header">
+<div class="glass header-box">
+<a href="#top" aria-label="S and I Collections, home" class="header-link"><svg width="40" height="28" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" class="page-icon"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg><span class="header-label">S&amp;I<span class="wm header-label-2">collections</span></span></a>
+<nav aria-label="Main" class="desk header-nav"><a href="#categories">Categories</a><a href="#new">New in</a><a href="#story">Our story</a><a href="#join">Join</a><a href="#feedback">Feedback</a></nav>
+<div class="header-box-2">
+<button class="mob header-button" onclick="{{ toggleMenu }}" aria-label="Menu" aria-expanded="{{ menu }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
+<button onclick="{{ openAccount }}" aria-label="Account" class="header-button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></button>
+<button onclick="{{ toggleSaved }}" aria-label="Wishlist, {{ savedCount }} saved" aria-expanded="{{ savedOpen }}" class="header-button-2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg><span>{{ savedCount }}</span></button>
+<button onclick="{{ toggleCart }}" aria-label="Cart, {{ count }} items" aria-expanded="{{ cart }}" class="header-button-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"></path></svg><span>{{ count }}</span></button>
+</div>
+</div>
+<sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Menu" class="glass header-nav-2"><a href="#categories" onclick="{{ closeAll }}">Categories</a><a href="#new" onclick="{{ closeAll }}">New in</a><a href="#story" onclick="{{ closeAll }}">Our story</a><a href="#join" onclick="{{ closeAll }}">Join</a><a href="#feedback" onclick="{{ closeAll }}">Feedback</a></nav>
+</sc-if>
+</header>
+
+<main id="top" class="page-main">
+
+<section class="hero-section">
+<div aria-hidden="true" class="hero-box"></div>
+<div aria-hidden="true" class="hero-box-2"></div>
+<div aria-hidden="true" class="drop orbA hero-box-3"></div>
+<div aria-hidden="true" class="drop orbB hero-box-4"></div>
+<div aria-hidden="true" class="drop orbC hero-box-5"></div>
+<h1 class="hero-headline">Less,<br>but <em>lovely.</em></h1>
+<div class="glass hero-box-6">
+<p class="hero-text">Everyday pieces for everyone. The first collection is on its way.</p>
+<div class="hero-box-7">
+<a href="#join" class="hero-link">Get early access</a>
+<a href="#categories" class="hero-link-2">Explore</a>
+</div>
+</div>
+</section>
+
+<section id="categories" class="categories-section">
+<h2 class="categories-title">Four things,<br><em>done well.</em></h2>
+<div class="four">
+<a href="#join" class="tile categories-link">
+<span aria-hidden="true" class="categories-label"></span>
+<span class="categories-label-2">Cups</span>
+</a>
+<a href="#join" class="tile categories-link-2">
+<span aria-hidden="true" class="categories-label-3"></span>
+<span class="categories-label-4">Chains</span>
+</a>
+<a href="#join" class="tile categories-link-2">
+<span aria-hidden="true" class="categories-label-5"></span>
+<span class="categories-label-6">Watches</span>
+</a>
+<a href="#join" class="tile categories-link">
+<span aria-hidden="true" class="categories-label-7"></span>
+<span aria-hidden="true" class="categories-label-8"></span>
+<span class="categories-label-2">Bags</span>
+</a>
+</div>
+</section>
+
+<section id="new" class="categories-section">
+<h2 class="new-title">New <em>in</em></h2>
+<div class="new-box">
+<div class="glass new-box-2"><div class="new-box-3">Coming soon</div><button onclick="{{ save0 }}" aria-label="Save item 1 to wishlist" aria-pressed="{{ on0 }}" class="new-button"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ fill0 }}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button onclick="{{ add0 }}" class="new-button-2">Add to Cart</button></div>
+<div class="glass new-box-2"><div class="new-box-4">Coming soon</div><button onclick="{{ save1 }}" aria-label="Save item 2 to wishlist" aria-pressed="{{ on1 }}" class="new-button"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ fill1 }}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button onclick="{{ add1 }}" class="new-button-2">Add to Cart</button></div>
+<div class="glass new-box-2"><div class="new-box-5">Coming soon</div><button onclick="{{ save2 }}" aria-label="Save item 3 to wishlist" aria-pressed="{{ on2 }}" class="new-button"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ fill2 }}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button onclick="{{ add2 }}" class="new-button-2">Add to Cart</button></div>
+<div class="glass new-box-2"><div class="new-box-6">Coming soon</div><button onclick="{{ save3 }}" aria-label="Save item 4 to wishlist" aria-pressed="{{ on3 }}" class="new-button"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ fill3 }}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button onclick="{{ add3 }}" class="new-button-2">Add to Cart</button></div>
+</div>
+</section>
+
+<section id="story" class="story-section">
+<p class="story-text">No labels, no rules. Just pieces that feel like <em class="story-em">you.</em></p>
+</section>
+
+<section id="join" class="join-section">
+<div aria-hidden="true" class="drop join-box"></div>
+<div aria-hidden="true" class="drop join-box-2"></div>
+<div class="glass join-box-3">
+<h2 class="join-title">Be <em>first.</em></h2>
+<p class="join-text">Leave your email to hear when we open.</p>
+<div class="hero-box-7">
+<input type="email" aria-label="Email address" placeholder="Your email" class="join-input">
+<button onclick="{{ join }}" class="join-button">Join</button>
+</div>
+<sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}"><p role="status" class="join-text-2">Demo only: your email was not saved.</p></sc-if>
+</div>
+</section>
+<section id="feedback" class="feedback-section">
+<div class="feedback-box">
+<h2 class="feedback-title">Your <em>feedback</em></h2>
+<p class="feedback-text">Tell us what you think. It comes straight to us on WhatsApp.</p>
+<div class="feedback-box-2"><button onclick="{{ rate1 }}" aria-label="1 out of 5 stars" aria-pressed="{{ is1 }}" class="feedback-button"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star1 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button onclick="{{ rate2 }}" aria-label="2 out of 5 stars" aria-pressed="{{ is2 }}" class="feedback-button"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star2 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button onclick="{{ rate3 }}" aria-label="3 out of 5 stars" aria-pressed="{{ is3 }}" class="feedback-button"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star3 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button onclick="{{ rate4 }}" aria-label="4 out of 5 stars" aria-pressed="{{ is4 }}" class="feedback-button"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star4 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button onclick="{{ rate5 }}" aria-label="5 out of 5 stars" aria-pressed="{{ is5 }}" class="feedback-button"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star5 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button></div>
+<label class="feedback-field">Message<textarea rows="4" value="{{ fbText }}" onchange="{{ setFbText }}" class="feedback-textarea"></textarea></label>
+<label class="feedback-field-2">Name (optional)<input type="text" autocomplete="name" value="{{ fbName }}" onchange="{{ setFbName }}" class="feedback-input"></label>
+<a href="{{ fbLink }}" target="_blank" rel="noopener" onclick="{{ sendFeedback }}" class="feedback-link">Send feedback on WhatsApp</a>
+<sc-if value="{{ fbHasNote }}" hint-placeholder-val="{{ false }}"><p role="status" class="feedback-text-2">{{ fbNote }}</p></sc-if>
+</div>
+</section>
+</main>
+
+<footer class="footer-footer">
+<div class="footer-box">
+<a href="tel:+2347036676981">Call 0703 667 6981</a><a href="https://wa.me/2347036676981">WhatsApp us</a><a href="mailto:ifeoluwaamoo16@gmail.com">ifeoluwaamoo16@gmail.com</a>
+</div>
+<div class="footer-box-2"><svg width="110" height="78" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" class="page-icon"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg></div>
+<div class="footer-box-3">S&amp;I <em>collections</em></div>
+</footer>
+
+<sc-if value="{{ cart }}" hint-placeholder-val="{{ false }}">
+<div class="page-box-7">
+<button aria-label="Close cart" onclick="{{ closeAll }}" class="page-button"></button>
+<aside role="dialog" aria-label="Your cart" class="cart-drawer">
+<div class="cart-box">
+<h2 class="cart-title">Your <em>cart</em></h2>
+<button onclick="{{ closeAll }}" class="cart-button">Close</button>
+</div>
+
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ true }}">
+<div class="cart-box-2">
+<div aria-hidden="true" class="cart-box-3"></div>
+<div class="cart-box-4">Your cart is empty</div>
+<a href="#new" onclick="{{ closeAll }}" class="cart-link">Keep browsing</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ filled }}" hint-placeholder-val="{{ false }}">
+<div class="cart-box-5">
+<sc-for list="{{ lines }}" as="line" hint-placeholder-count="1">
+<div class="cart-box-6">
+<div aria-hidden="true" class="cart-box-7"></div>
+<div class="cart-box-8">
+<div class="cart-box-9"><span>{{ line.name }}</span><span class="cart-label">₦[price]</span></div>
+<div class="cart-box-10">
+<div class="cart-box-11">
+<button aria-label="Remove one" onclick="{{ line.less }}" class="cart-button-2">−</button>
+<span class="cart-label-2">{{ line.qty }}</span>
+<button aria-label="Add one more" onclick="{{ line.more }}" class="cart-button-2">+</button>
+</div>
+<button onclick="{{ line.remove }}" class="cart-button-3">Remove</button>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div class="cart-box-12">
+<div class="cart-box-13"><span>Subtotal</span><span>₦[total]</span></div>
+<p class="cart-text">Delivery is added at checkout.</p>
+<button onclick="{{ checkout }}" class="cart-button-4">Checkout</button>
+</div>
+</sc-if>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{ savedOpen }}" hint-placeholder-val="{{ false }}">
+<div class="page-box-7">
+<button aria-label="Close wishlist" onclick="{{ closeAll }}" class="page-button"></button>
+<aside role="dialog" aria-label="Your wishlist" class="cart-drawer">
+<div class="cart-box">
+<h2 class="cart-title">Your <em>wishlist</em></h2>
+<button onclick="{{ closeAll }}" class="cart-button">Close</button>
+</div>
+<sc-if value="{{ noneSaved }}" hint-placeholder-val="{{ true }}">
+<div class="cart-box-2">
+<div class="cart-box-4">Nothing saved yet</div>
+<div class="wishlist-box">Tap a heart to keep it here.</div>
+<a href="#new" onclick="{{ closeAll }}" class="cart-link">Keep browsing</a>
+</div>
+</sc-if>
+<div class="wishlist-box-2">
+<sc-for list="{{ savedLines }}" as="item" hint-placeholder-count="1">
+<div class="cart-box-6">
+<div aria-hidden="true" class="cart-box-7"></div>
+<div class="cart-box-8">
+<div class="cart-box-9"><span>{{ item.name }}</span><span class="cart-label">₦[price]</span></div>
+<div class="wishlist-box-3">
+<button onclick="{{ item.move }}" class="wishlist-button">Move to cart</button>
+<button onclick="{{ item.remove }}" class="cart-button-3">Remove</button>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</aside>
+</div>
+</sc-if>
+<sc-if value="{{ authOpen }}" hint-placeholder-val="{{ false }}">
+<div class="page-box-7">
+<button aria-label="Close account" onclick="{{ closeAll }}" class="page-button"></button>
+<aside role="dialog" aria-label="Account and checkout" class="account-drawer">
+<div class="cart-box"><svg width="48" height="34" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" class="page-icon"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg><button onclick="{{ closeAll }}" class="cart-button">Close</button></div>
+
+<sc-if value="{{ isDetails }}" hint-placeholder-val="{{ true }}">
+<h3 class="account-heading">{{ formTitle }}</h3>
+<p class="account-text">We will confirm your number with a one-time code.</p>
+<sc-if value="{{ isSignup }}"><label class="account-field">Full name<input type="text" autocomplete="name" value="{{ name }}" onchange="{{ setName }}" class="account-input"></label>
+</sc-if>
+<label class="account-field">Phone number<input type="tel" autocomplete="tel" placeholder="0803 000 0000" value="{{ phone }}" onchange="{{ setPhone }}" class="account-input"></label>
+<sc-if value="{{ isSignup }}"><label class="account-field">Email<input type="email" autocomplete="email" value="{{ email }}" onchange="{{ setEmail }}" class="account-input"></label>
+</sc-if>
+<button onclick="{{ sendCode }}" class="account-button">Send code</button>
+<button onclick="{{ switchMode }}" class="account-button-2">{{ switchLabel }}</button>
+</sc-if>
+
+<sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+<h3 class="account-heading">Enter your code</h3>
+<p class="account-text">6 digits for {{ phone }}</p>
+<div role="status" class="account-box">Demo: no SMS is sent. Your test code is <strong>{{ code }}</strong></div>
+<div class="otp {{ otpClass }} account-box-2">
+<input type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="6 digit code" value="{{ entered }}" onchange="{{ setEntered }}" class="account-input-2">
+<div aria-hidden="true" class="account-box-3">
+<sc-for list="{{ boxes }}" as="box" hint-placeholder-count="6">
+<div class="{{ box.cls }}" style="height: 58px; box-sizing: border-box; border-radius: 14px; border: 2px solid {{ box.border }}; background: {{ box.bg }}; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600">
+<sc-if value="{{ box.filled }}"><span class="pop">{{ box.digit }}</span></sc-if>
+<sc-if value="{{ box.active }}"><span class="caret"></span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<p class="account-text-2">Tap the boxes and type. It checks by itself.</p>
+<sc-if value="{{ checking }}" hint-placeholder-val="{{ false }}"><div role="status" class="account-box-4"><span class="account-label"></span>Checking your code</div></sc-if>
+<button onclick="{{ sendCode }}" class="account-button-2">Send a new code</button>
+<button onclick="{{ back }}" class="account-button-2">Change number</button>
+</sc-if>
+
+<sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+<h3 class="account-heading">Your order</h3>
+<p class="account-text">Verified: {{ phone }}</p>
+<div>
+<sc-for list="{{ lines }}" as="line" hint-placeholder-count="1"><div class="account-box-5"><span>{{ line.name }} × {{ line.qty }}</span><span>₦[price]</span></div></sc-for>
+<div class="account-box-6"><span>Subtotal</span><span>₦[total]</span></div>
+</div>
+<label class="account-field">Name for delivery<input type="text" autocomplete="name" value="{{ name }}" onchange="{{ setName }}" class="account-input"></label>
+<label class="account-field">Delivery address<input type="text" autocomplete="street-address" value="{{ address }}" onchange="{{ setAddress }}" class="account-input"></label>
+<label class="account-field">Alternate phone number (optional)<input type="tel" placeholder="0803 000 0000" value="{{ altPhone }}" onchange="{{ setAltPhone }}" class="account-input"></label>
+<a href="{{ waLink }}" target="_blank" rel="noopener" onclick="{{ placeOrder }}" class="account-link">Place order on WhatsApp</a>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<h3 class="account-heading">Press send in WhatsApp</h3>
+<p role="status" class="account-text">Your order is not placed until you send the message.</p>
+<a href="{{ waLink }}" target="_blank" rel="noopener" class="account-link">Open WhatsApp again</a>
+<button onclick="{{ sent }}" class="account-button-3">I have sent it</button>
+</sc-if>
+
+<sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
+<h3 class="account-heading">{{ greeting }}</h3>
+<p class="account-text">Verified number: {{ phone }}</p>
+<button onclick="{{ closeAll }}" class="account-button">Keep browsing</button>
+<button onclick="{{ signOut }}" class="account-button-2">Sign out</button>
+</sc-if>
+
+<sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><p role="alert" class="account-text-3">{{ error }}</p></sc-if>
+</aside>
+</div>
+</sc-if>
+</div>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
