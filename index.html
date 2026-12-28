@@ -366,20 +366,20 @@ em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter
 
 <sc-if value="{{ isDetails }}" hint-placeholder-val="{{ true }}">
 <h3 style="margin: 0; font-size: 22px; font-weight: 600">{{ formTitle }}</h3>
-<p style="margin: 0; line-height: 22px; color: #55554F">We will confirm your number with a one-time code.</p>
+<p style="margin: 0; line-height: 22px; color: #55554F">We will email you a secure six-digit sign-in code.</p>
 <sc-if value="{{ isSignup }}"><label style="font-weight: 600">Full name<input type="text" autocomplete="name" value="{{ name }}" onChange="{{ setName }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
 </sc-if>
-<label style="font-weight: 600">Phone number<input type="tel" autocomplete="tel" placeholder="0803 000 0000" value="{{ phone }}" onChange="{{ setPhone }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
-<sc-if value="{{ isSignup }}"><label style="font-weight: 600">Email<input type="email" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
+<label style="font-weight: 600">Email address<input type="email" autocomplete="email" placeholder="you@example.com" value="{{ email }}" onChange="{{ setEmail }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
+<sc-if value="{{ isSignup }}"><label style="font-weight: 600">Phone number<input type="tel" autocomplete="tel" placeholder="0803 000 0000" value="{{ phone }}" onChange="{{ setPhone }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
 </sc-if>
-<button onClick="{{ sendCode }}" style="width: 100%; flex-shrink: 0; height: 54px; border: 0; border-radius: 27px; background: #101010; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Send code</button>
+<button onClick="{{ sendCode }}" style="width: 100%; flex-shrink: 0; height: 54px; border: 0; border-radius: 27px; background: #101010; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Email me a code</button>
 <button onClick="{{ switchMode }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">{{ switchLabel }}</button>
 </sc-if>
 
 <sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
 <h3 style="margin: 0; font-size: 22px; font-weight: 600">Enter your code</h3>
-<p style="margin: 0; line-height: 22px; color: #55554F">6 digits for {{ phone }}</p>
-<div role="status" style="padding: 14px 16px; border-radius: 18px; background: #FFF9B8; line-height: 22px">Demo: no SMS is sent. Your test code is <strong>{{ code }}</strong></div>
+<p style="margin: 0; line-height: 22px; color: #55554F">6 digits sent to {{ email }}</p>
+<div role="status" style="padding: 14px 16px; border-radius: 18px; background: #FFF9B8; line-height: 22px">Check your inbox for your S&I Collection verification code. It expires in 10 minutes.</div>
 <div class="otp {{ otpClass }}" style="position: relative; flex-shrink: 0">
 <input type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="6 digit code" value="{{ entered }}" onChange="{{ setEntered }}" style="position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: text">
 <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
@@ -391,7 +391,7 @@ em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter
 </sc-for>
 </div>
 </div>
-<p style="margin: 0; color: #55554F">Tap the boxes and type. It checks by itself.</p>
+<p style="margin: 0; color: #55554F">Enter the code from your email. It checks automatically.</p>
 <sc-if value="{{ checking }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 10px; font-weight: 600"><span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 3px solid #101010; border-top-color: #F4E526; animation: spin .7s linear infinite"></span>Checking your code</div></sc-if>
 <button onClick="{{ sendCode }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Send a new code</button>
 <button onClick="{{ back }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Change number</button>
@@ -430,36 +430,80 @@ em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter
 </sc-if>
 </div>
 </template>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+if (!firebase.apps.length) firebase.initializeApp({
+  apiKey: "AIzaSyCi2r6tA8wQQBOHq1fj3Mr25fRl5KxksHc",
+  authDomain: "fir-icollection.firebaseapp.com",
+  projectId: "fir-icollection",
+  storageBucket: "fir-icollection.firebasestorage.app",
+  messagingSenderId: "694214511785",
+  appId: "1:694214511785:web:d12b492f83eb9b30ef2db8",
+  measurementId: "G-KGMW7M4D19"
+});
+firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+</script>
 <script>
 class DCLogic{constructor(){this.props={};this.state={}}
 setState(u){Object.assign(this.state,typeof u==='function'?u(this.state):u);this.__render&&this.__render()}}
 
 class Component extends DCLogic {
-state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, name: '', phone: '', email: '', address: '', altPhone: '', code: '', entered: '', error: '' };
+componentDidMount() {
+if (window.firebase && firebase.auth) firebase.auth().onAuthStateChanged((user) => {
+if (user) this.setState({ verified: true, name: user.displayName || this.state.name, email: user.email || this.state.email, step: this.state.authOpen ? this.state.next : 'account' });
+else if (this.state.verified) this.setState({ verified: false, step: 'details' });
+});
+}
+state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, challengeId: '', name: '', phone: '', email: '', address: '', altPhone: '', code: '', entered: '', error: '' };
 openAuth(next) {
 this.setState((s) => ({ authOpen: true, cart: false, menu: false, savedOpen: false, next, error: '', step: s.verified ? next : (s.step === 'otp' ? 'otp' : 'details') }));
 }
-sendCode() {
+async sendCode() {
 const { mode, name, phone, email } = this.state;
 let error = '';
-if (mode === 'signup' && !name.trim()) error = 'Enter your name.';
-else if (phone.replace(/\D/g, '').length < 10) error = 'Enter a valid phone number.';
-else if (mode === 'signup' && !/^\S+@\S+\.\S+$/.test(email.trim())) error = 'Enter a valid email.';
+if (!/^\\S+@\\S+\\.\\S+$/.test(email.trim())) error = 'Enter a valid email address.';
+else if (mode === 'signup' && !name.trim()) error = 'Enter your full name.';
+else if (mode === 'signup' && phone.replace(/\\D/g, '').length < 10) error = 'Enter a valid phone number.';
 if (error) { this.setState({ error }); return; }
 clearTimeout(this.otpTimer);
-this.setState({ checking: false, bad: false, code: String(Math.floor(100000 + Math.random() * 900000)), entered: '', error: '', step: 'otp' });
+this.setState({ checking: true, bad: false, entered: '', error: '' });
+try {
+const response = await fetch('/api/auth/send-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode, name, phone, email }) });
+const data = await response.json();
+if (!response.ok) {
+const wait = data.retryAfter ? ' Try again in ' + data.retryAfter + ' seconds.' : '';
+this.setState({ checking: false, error: (data.error || 'Could not send your code.') + wait });
+return;
+}
+this.setState({ checking: false, challengeId: data.challengeId, entered: '', error: '', step: 'otp' });
+} catch (_) {
+this.setState({ checking: false, error: 'Connection problem. Please try again.' });
+}
 }
 typeCode(e) {
-const digits = e.target.value.replace(/\D/g, '').slice(0, 6);
+const digits = e.target.value.replace(/\\D/g, '').slice(0, 6);
 clearTimeout(this.otpTimer);
 this.setState({ entered: digits, error: '', bad: false, checking: digits.length === 6 });
-if (digits.length === 6) this.otpTimer = setTimeout(() => this.verify(), 800);
+if (digits.length === 6) this.otpTimer = setTimeout(() => this.verify(), 500);
 }
-verify() {
-const { step, entered, code, next } = this.state;
-if (step !== 'otp') return;
-if (entered !== code) { this.setState({ checking: false, bad: true, entered: '', error: 'That code is not correct.' }); return; }
-this.setState({ checking: false, verified: true, step: next, error: '', code: '', entered: '' });
+async verify() {
+const { step, entered, next, email, mode, challengeId, name, phone } = this.state;
+if (step !== 'otp' || entered.length !== 6 || !challengeId) return;
+this.setState({ checking: true, error: '', bad: false });
+try {
+const response = await fetch('/api/auth/verify-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, code: entered, challengeId, mode, name, phone }) });
+const data = await response.json();
+if (!response.ok) {
+this.setState({ checking: false, bad: true, entered: '', error: data.error || 'That code could not be verified.' });
+return;
+}
+if (!window.firebase || !firebase.auth) throw new Error('Sign-in service is not ready. Refresh and try again.');
+await firebase.auth().signInWithCustomToken(data.customToken);
+this.setState({ checking: false, verified: true, name: data.user.name || name, email: data.user.email || email, step: next, error: '', code: '', entered: '', challengeId: '' });
+} catch (error) {
+this.setState({ checking: false, error: error.message || 'We could not verify your code. Please try again.' });
+}
 }
 orderLink() {
 const s = this.state;
@@ -536,11 +580,11 @@ return { digit: s.entered[i] || '', filled, active, cls: active ? 'now' : '', bo
 }),
 switchMode: () => this.setState({ mode: s.mode === 'signup' ? 'login' : 'signup', error: '' }),
 sendCode: () => this.sendCode(),
-back: () => { clearTimeout(this.otpTimer); this.setState({ step: 'details', error: '', checking: false, bad: false }); },
+back: () => { clearTimeout(this.otpTimer); this.setState({ step: 'details', challengeId: '', error: '', checking: false, bad: false }); },
 placeOrder: (e) => this.placeOrder(e),
 waLink: this.orderLink(),
 sent: () => this.setState({ qty: [0, 0, 0, 0], authOpen: false, step: 'account' }),
-signOut: () => this.setState({ verified: false, step: 'details', name: '', phone: '', email: '', address: '', altPhone: '', error: '' }),
+signOut: () => { if (window.firebase && firebase.auth) firebase.auth().signOut(); this.setState({ verified: false, challengeId: '', step: 'details', name: '', phone: '', email: '', address: '', altPhone: '', error: '' }); },
 openAccount: () => this.openAuth('account'),
 checkout: () => this.openAuth('review')
 };
