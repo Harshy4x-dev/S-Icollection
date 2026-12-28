@@ -96,18 +96,27 @@ module.exports = async function handler(req, res) {
     });
 
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const sent = await resend.emails.send({
-      from: process.env.RESEND_FROM_EMAIL || "S&I Collection <otp@paxora.icu>",
-      to: [email], subject: "Your S&I one-time code",
-      text: "Hi " + name + ", your S&I verification code is " + code + ". It expires in 10 minutes. Never share it with anyone. Built by Paxora.",
-      html: verificationEmail(name, code, 10)
-    });
-    if (sent.error) {
+    let sent;
+    try {
+      sent = await resend.emails.send({
+        from: process.env.RESEND_FROM_EMAIL || "S&I Collection <otp@paxora.icu>",
+        to: [email], subject: "Your S&I one-time code",
+        text: "Hi " + name + ", your S&I verification code is " + code + ". It expires in 10 minutes. Never share it with anyone. Built by Paxora.",
+        html: verificationEmail(name, code, 10)
+      });
+    } catch (sendError) {
+      console.error("signup email delivery error:", sendError?.message || sendError);
       await challengeRef.delete().catch(() => {});
-      await auth.deleteUser(user.uid).catch(() => {});
+      if (!isExistingUnverified) await auth.deleteUser(user.uid).catch(() => {});
       return json(res, 502, { error: "We could not send your verification code. Please try again." });
     }
-    await getDb().collection("users").doc(user.uid).set({
+    if (sent.error) {
+      console.error("signup email delivery error:", sent.error.message || sent.error);
+      await challengeRef.delete().catch(() => {});
+      if (!isExistingUnverified) await auth.deleteUser(user.uid).catch(() => {});
+      return json(res, 502, { error: "We could not send your verification code. Please try again." });
+    }
+    await db.collection("users").doc(user.uid).set({
       uid: user.uid, email, name, phone, emailVerified: false,
       createdAt: adminSdk.firestore.FieldValue.serverTimestamp(),
       updatedAt: adminSdk.firestore.FieldValue.serverTimestamp()
