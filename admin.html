@@ -30,4 +30,4 @@ auth.onAuthStateChanged(async u=>{user=u;if(!u){showAdminLogin();return}try{awai
 document.addEventListener("submit",async e=>{if(e.target.id!=="adminLogin")return;e.preventDefault();const f=new FormData(e.target);try{await auth.signInWithEmailAndPassword(String(f.get("email")).trim(),String(f.get("password")));}catch(err){say(err.message||"Admin sign-in failed.")}});
 document.addEventListener("click",async e=>{if(e.target.id!=="adminGoogle")return;try{const provider=new firebase.auth.GoogleAuthProvider();await auth.signInWithPopup(provider);}catch(err){say(err.message||"Google sign-in failed.")}});
 $("#logout").onclick=()=>auth.signOut();const root=document.documentElement;try{const t=localStorage.getItem("si-admin-theme");if(t)root.dataset.theme=t}catch(e){}function themeLabel(){$("#mode").textContent=root.dataset.theme==="dark"?"Light mode":"Dark mode"}$("#mode").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("si-admin-theme",root.dataset.theme)}catch(e){}themeLabel()};themeLabel();
-</script></body></html>
+</script><script src="/admin-payment-settings.js"></script></body></html>
