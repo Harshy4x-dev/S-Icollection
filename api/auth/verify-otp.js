@@ -17,6 +17,7 @@ module.exports = async function handler(req, res) {
     const ref = db.collection("authOtpChallenges").doc(emailHash(email));
     const now = Date.now();
     let outcome = "invalid";
+    let verifiedChallenge = null;
     await db.runTransaction(async (tx) => {
       const snap = await tx.get(ref);
       if (!snap.exists) { outcome = "expired"; return; }
@@ -33,6 +34,7 @@ module.exports = async function handler(req, res) {
         return;
       }
       outcome = "ok";
+      verifiedChallenge = { name: data.name || "", phone: data.phone || "" };
       tx.update(ref, { consumedAt: now, otpHash: null, attempts: (data.attempts || 0) + 1 });
     });
     if (outcome !== "ok") {
@@ -48,12 +50,11 @@ module.exports = async function handler(req, res) {
     const auth = adminSdk.auth();
     let user;
     if (mode === "signup") {
-      const snap = await ref.get();
-      const data = snap.data() || {};
+      const data = verifiedChallenge || {};
       try {
         user = await auth.createUser({
           email, emailVerified: true,
-          displayName: String(body.name || data.name || "").trim().slice(0, 100),
+          displayName: String(data.name || "").trim().slice(0, 100),
           disabled: false
         });
       } catch (e) {
@@ -62,7 +63,7 @@ module.exports = async function handler(req, res) {
       }
       await db.collection("users").doc(user.uid).set({
         uid: user.uid, email, name: user.displayName || "",
-        phone: String(body.phone || data.phone || "").trim().slice(0, 30),
+        phone: String(data.phone || "").trim().slice(0, 30),
         createdAt: adminSdk.firestore.FieldValue.serverTimestamp(),
         updatedAt: adminSdk.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
