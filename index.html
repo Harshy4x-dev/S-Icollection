@@ -488,7 +488,7 @@ if (user) { this.setState({ verified: true, name: user.displayName || this.state
 else if (this.state.verified) this.setState({ verified: false, step: 'details' });
 });
 }
-state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, challengeId: '', name: '', phone: '', email: '', address: '', altPhone: '', code: '', entered: '', error: '', orders: [], activities: [], accountLoading: false, profileError: '' };
+state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, challengeId: '', name: '', phone: '', email: '', address: '', altPhone: '', code: '', entered: '', error: '', orders: [], activities: [], accountLoading: false, orderSaving: false, profileError: '' };
 openAuth(next) {
 this.setState((s) => ({ authOpen: true, cart: false, menu: false, savedOpen: false, next, error: '', step: s.verified ? next : (s.step === 'otp' ? 'otp' : 'details') }));
 }
@@ -518,6 +518,8 @@ this.setState({ accountLoading: false, profileError: error.message || 'Could not
 }
 }
 async recordOrder() {
+if (this.state.orderSaving) return;
+this.setState({ orderSaving: true, profileError: '' });
 try {
 const user = firebase.auth().currentUser;
 if (!user) throw new Error('Sign in again before saving this order.');
@@ -529,10 +531,10 @@ body: JSON.stringify({ name: this.state.name, phone: this.state.phone, alternate
 });
 const data = await response.json();
 if (!response.ok) throw new Error(data.error || 'Could not save your order.');
-this.setState({ qty: [0, 0, 0, 0], step: 'account', profileError: 'Order ' + data.order.reference + ' saved. Awaiting store confirmation.' });
+this.setState({ qty: [0, 0, 0, 0], step: 'account', orderSaving: false, profileError: 'Order ' + data.order.reference + ' saved. Awaiting store confirmation.' });
 await this.loadAccount();
 } catch (error) {
-this.setState({ profileError: error.message || 'Could not save your order.' });
+this.setState({ orderSaving: false, profileError: error.message || 'Could not save your order.' });
 }
 }
 async sendCode() {
