@@ -579,22 +579,56 @@ this.setState({ trackingLoading: false, trackingError: error.message || 'Could n
 async sendCode() {
  const { mode, name, phone, email, password } = this.state;
  let error = '';
- if (!/^\S+@\S+\.\S+$/.test(email.trim())) error = 'Enter a valid email address.';
+ if (!/^\\S+@\\S+\\.\\S+$/.test(email.trim())) error = 'Enter a valid email address.';
  else if (password.length < 8) error = 'Use a password with at least 8 characters.';
  else if (mode === 'signup' && !name.trim()) error = 'Enter your full name.';
- else if (mode === 'signup' && phone.replace(/\D/g, '').length < 10) error = 'Enter a valid phone number.';
+ else if (mode === 'signup' && phone.replace(/\\D/g, '').length < 10) error = 'Enter a valid phone number.';
  if (error) { this.setState({ error }); return; }
+
  this.setState({ checking: true, error: '' });
+ const endpoint = mode === 'signup' ? '/api/auth/signup' : '/api/auth/password-login';
+ const payload = mode === 'signup' ? { name, phone, email: email.trim(), password } : { email: email.trim(), password };
+ let data;
  try {
-   const endpoint = mode === 'signup' ? '/api/auth/signup' : '/api/auth/password-login';
-   const payload = mode === 'signup' ? { name, phone, email, password } : { email, password };
-   const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-   const data = await response.json();
-   if (!response.ok) throw new Error(data.error || 'Could not continue.');
+   const controller = new AbortController();
+   const timeout = setTimeout(() => controller.abort(), 25000);
+   let response;
+   try {
+     response = await fetch(endpoint, {
+       method: 'POST',
+       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+       credentials: 'same-origin',
+       cache: 'no-store',
+       signal: controller.signal,
+       body: JSON.stringify(payload)
+     });
+   } finally { clearTimeout(timeout); }
+   const raw = await response.text();
+   try { data = JSON.parse(raw); }
+   catch (_) { throw new Error('The S&I service returned an unexpected response (HTTP ' + response.status + '). Please try again.'); }
+   if (!response.ok) throw new Error(data.error || 'The request failed (HTTP ' + response.status + ').');
+ } catch (error) {
+   const message = error.name === 'AbortError'
+     ? 'The request took too long. Check your connection and try again.'
+     : (error instanceof TypeError
+       ? 'We could not reach the S&I signup service. Check your internet connection, refresh the page and try again.'
+       : (error.message || 'Could not continue.'));
+   this.setState({ checking: false, error: message });
+   return;
+ }
+
+ try {
+   if (!data.customToken) throw new Error('The server did not return a sign-in token. Please try again.');
    await firebase.auth().signInWithCustomToken(data.customToken);
-   if (mode === 'signup') this.setState({ checking: false, challengeId: data.challengeId, entered: '', step: 'otp', error: '' });
-   else { this.setState({ checking: false, verified: true, name: data.user.name || '', email: data.user.email || email, password: '', step: this.state.next, error: '' }); this.loadAccount(); }
- } catch (error) { this.setState({ checking: false, error: error.message || 'Please try again.' }); }
+   if (mode === 'signup') {
+     this.setState({ checking: false, challengeId: data.challengeId, entered: '', step: 'otp', error: '' });
+   } else {
+     this.setState({ checking: false, verified: true, name: data.user.name || '', email: data.user.email || email, password: '', step: this.state.next, error: '' });
+     this.loadAccount();
+   }
+ } catch (error) {
+   this.setState({ checking: false, error: 'Your request reached S&I, but sign-in did not finish. Please try logging in again. ' + (error.message || '') });
+ }
 }
 typeCode(e) {
 const digits = e.target.value.replace(/\D/g, '').slice(0, 6);
