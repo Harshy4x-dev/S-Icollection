@@ -27,7 +27,7 @@ module.exports = async function handler(req, res) {
       id: ref.id, reference, userId: user.uid, customer: { name, email: user.email || "", phone, alternatePhone },
       deliveryAddress: address, items, status: "awaiting_store_confirmation",
       paymentStatus: "not_paid", paymentMethod: "to_be_confirmed",
-      source: "whatsapp_enquiry", createdAt: now, updatedAt: now
+      source: "whatsapp_enquiry", createdAt: now, updatedAt: now,\n      statusHistory: [{ status: "awaiting_store_confirmation", note: "Your order enquiry has been recorded and is awaiting store confirmation.", createdAt: new Date().toISOString() }]
     };
     const activity = {
       type: "order_enquiry", title: "Order enquiry sent",
