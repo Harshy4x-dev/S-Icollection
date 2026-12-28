@@ -44,25 +44,50 @@ module.exports = async function handler(req, res) {
     if (!name || phone.replace(/\D/g, "").length < 10 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(res, 400, { error: "Enter your name, a valid email and phone number." });
     if (password.length < 8 || password.length > 128) return json(res, 400, { error: "Use a password with at least 8 characters." });
 
+    // Validate server dependencies before creating any Firebase account.
+    if (!process.env.OTP_HASH_SECRET || process.env.OTP_HASH_SECRET.length < 32) {
+      return json(res, 503, { error: "Email verification is temporarily unavailable. Please try again later." });
+    }
+    const adminSdk = getAdmin();
+    const auth = adminSdk.auth();
+    const db = getDb();
     const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyCi2r6tA8wQQBOHq1fj3Mr25fRl5KxksHc";
+    let localId = "";
+    let isExistingUnverified = false;
+
     const created = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + encodeURIComponent(apiKey), {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password, returnSecureToken: false })
     });
     const result = await created.json();
-    if (!created.ok || !result.localId) {
-      const message = result.error?.message || "";
-      return json(res, message.includes("EMAIL_EXISTS") ? 409 : 400, { error: message.includes("EMAIL_EXISTS") ? "An account with this email already exists." : "We could not create your account. Check your details and try again." });
+    if (created.ok && result.localId) {
+      localId = result.localId;
+    } else if ((result.error?.message || "").includes("EMAIL_EXISTS")) {
+      // Recover accounts created during an interrupted earlier signup attempt.
+      const signedIn = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + encodeURIComponent(apiKey), {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password, returnSecureToken: true })
+      });
+      const signInResult = await signedIn.json();
+      if (!signedIn.ok || !signInResult.localId) {
+        return json(res, 409, { error: "An account with this email already exists. Sign in instead." });
+      }
+      localId = signInResult.localId;
+      const existingUser = await auth.getUser(localId);
+      if (existingUser.emailVerified) {
+        return json(res, 409, { error: "This email is already registered. Please log in." });
+      }
+      isExistingUnverified = true;
+    } else {
+      return json(res, 400, { error: "We could not create your account. Check your details and try again." });
     }
 
-    const adminSdk = getAdmin();
-    const auth = adminSdk.auth();
-    const user = await auth.updateUser(result.localId, { displayName: name, emailVerified: false });
+    const user = await auth.updateUser(localId, { displayName: name, emailVerified: false });
     const now = Date.now();
     const challengeId = crypto.randomUUID();
     const code = String(crypto.randomInt(100000, 1000000));
     const emailKey = emailHash(email);
-    const challengeRef = getDb().collection("authOtpChallenges").doc("verify_" + emailKey);
+    const challengeRef = db.collection("authOtpChallenges").doc("verify_" + emailKey);
     await challengeRef.set({
       challengeId, email, mode: "email_verification",
       otpHash: otpHash(email, challengeId, code),
