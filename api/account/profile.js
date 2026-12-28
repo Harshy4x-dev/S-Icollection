@@ -30,7 +30,8 @@ module.exports = async function handler(req, res) {
         itemCount: Array.isArray(d.items) ? d.items.reduce((n, item) => n + (Number(item.quantity) || 0), 0) : 0
       };
     });
-    orders.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));\n    const activities = activitySnap.docs.map((doc) => {
+    orders.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+    const activities = activitySnap.docs.map((doc) => {
       const d = doc.data();
       return { id: doc.id, type: d.type || "activity", title: d.title || "Account activity", detail: d.detail || "", createdAt: iso(d.createdAt) };
     });
