@@ -576,7 +576,8 @@ return;
 }
 if (!window.firebase || !firebase.auth) throw new Error('Sign-in service is not ready. Refresh and try again.');
 await firebase.auth().signInWithCustomToken(data.customToken);
-this.setState({ checking: false, verified: true, name: data.user.name || name, email: data.user.email || email, step: next, error: '', code: '', entered: '', challengeId: '' });\nthis.loadAccount();
+this.setState({ checking: false, verified: true, name: data.user.name || name, email: data.user.email || email, step: next, error: '', code: '', entered: '', challengeId: '' });
+this.loadAccount();
 } catch (error) {
 this.setState({ checking: false, error: error.message || 'We could not verify your code. Please try again.' });
 }
@@ -639,7 +640,8 @@ isDetails: s.step === 'details',
 isOtp: s.step === 'otp',
 isReview: s.step === 'review',
 isDone: s.step === 'done',
-isAccount: s.step === 'account',\naccountLoading: s.accountLoading, profileError: s.profileError, orders: s.orders, activities: s.activities, orderCount: s.orders.length, noOrders: !s.accountLoading && s.orders.length === 0, noActivities: s.activities.length === 0,
+isAccount: s.step === 'account',
+accountLoading: s.accountLoading, profileError: s.profileError, orders: s.orders, activities: s.activities, orderCount: s.orders.length, noOrders: !s.accountLoading && s.orders.length === 0, noActivities: s.activities.length === 0,
 isSignup: s.mode === 'signup',
 formTitle: s.mode === 'signup' ? 'Create your account' : 'Welcome back',
 switchLabel: s.mode === 'signup' ? 'I already have an account' : 'Create a new account',
@@ -661,7 +663,8 @@ placeOrder: (e) => this.placeOrder(e),
 waLink: this.orderLink(),
 sent: () => this.recordOrder(),
 signOut: () => { if (window.firebase && firebase.auth) firebase.auth().signOut(); this.setState({ verified: false, challengeId: '', step: 'details', name: '', phone: '', email: '', address: '', altPhone: '', error: '' }); },
-refreshAccount: () => this.loadAccount(),\nopenAccount: () => this.openAuth('account'),
+refreshAccount: () => this.loadAccount(),
+openAccount: () => this.openAuth('account'),
 checkout: () => this.openAuth('review')
 };
 }
