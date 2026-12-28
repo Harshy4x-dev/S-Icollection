@@ -1,0 +1,249 @@
+/* S&I Collections */
+
+/* General styles and animations */
+body{margin:0}
+a{color:#141414;text-decoration:none}a:hover{color:#1F3A30}
+
+/* Sections */
+#app .page-box {
+  width: 390px;
+  height: 1100px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: #F7F6F3;
+  color: #141414;
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+}
+
+#app .page-box-2 {
+  flex-grow: 1;
+  box-sizing: border-box;
+  padding: 20px 20px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#app .page-field {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  color: #6F6F6B;
+}
+
+#app .page-input {
+  flex-grow: 1;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: #141414;
+}
+
+#app .page-box-3 {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid #E4E2DD;
+}
+
+#app .page-button {
+  height: 44px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: #1F3A30;
+  border-bottom: 2px solid #B89B6A;
+}
+
+#app .page-button-2 {
+  height: 44px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #6F6F6B;
+}
+
+#app .page-box-4 {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+#app .page-button-3 {
+  height: 44px;
+  flex-grow: 1;
+  border: 1px solid #DDD3C0;
+  border-radius: 22px;
+  background: #FFFFFF;
+  font: inherit;
+  color: #141414;
+}
+
+#app .page-box-5 {
+  margin-top: 16px;
+  height: 180px;
+  display: flex;
+  background: #1F3A30;
+  color: #FFFFFF;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+#app .page-box-6 {
+  width: 175px;
+  box-sizing: border-box;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+#app .page-headline {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+#app .page-link {
+  line-height: 44px;
+  padding: 0 20px;
+  border-radius: 22px;
+  background: #D9C39A;
+  color: #141414;
+  font-weight: 500;
+}
+
+#app .page-box-7 {
+  width: 175px;
+  height: 180px;
+  background: #E9E7E1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #55554F;
+}
+
+#app .page-title {
+  margin: 24px 0 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+#app .page-box-8 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#app .page-box-9 {
+  background: #FFFFFF;
+  border: 1px solid #E8E2D6;
+  border-radius: 16px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#app .page-box-10 {
+  width: 100%;
+  height: 160px;
+  border-radius: 8px;
+  background: #EFEDE8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #55554F;
+}
+
+#app .page-box-11 {
+  margin-top: 4px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+#app .page-box-12 {
+  line-height: 18px;
+  color: #6F6F6B;
+}
+
+#app .page-button-4 {
+  margin-top: 4px;
+  height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: #141414;
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 500;
+}
+
+#app .page-box-13 {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #E8E2D6;
+  border-radius: 16px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#app .page-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #D9C39A;
+  color: #141414;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#app .page-nav {
+  height: 68px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #FFFFFF;
+  border-top: 1px solid #E4E2DD;
+  font-size: 12px;
+}
+
+#app .page-button-5 {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: #1F3A30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+#app .page-button-6 {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #6F6F6B;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
