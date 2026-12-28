@@ -5,168 +5,321 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S&amp;I Collections</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Instrument+Serif:ital@1&display=swap">
-<link rel="stylesheet" href="style.css">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.7}
+em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-0.01em}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,.25));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 1px #fff,inset 0 -10px 24px rgba(255,255,255,.35),0 0 0 1px rgba(16,16,16,.05),0 18px 40px rgba(16,16,16,.08)}
+.drop{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0,rgba(255,255,255,.35) 14%,rgba(255,255,255,.08) 45%,rgba(247,236,74,.45) 100%);backdrop-filter:blur(6px) saturate(200%);-webkit-backdrop-filter:blur(6px) saturate(200%);box-shadow:inset -14px -18px 36px rgba(196,180,30,.28),inset 8px 10px 22px rgba(255,255,255,.9),0 30px 50px rgba(120,110,20,.18)}
+.orbA{right:9%;top:110px;width:330px;height:330px}
+.orbB{right:36%;top:330px;width:120px;height:120px}
+.orbC{right:5%;top:450px;width:74px;height:74px}
+.desk{display:flex}.mob{display:none}
+#new .glass{position:relative}
+.wm{display:block}@media (max-width:429px){.wm{display:none}}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{transition:transform .35s ease}.tile:hover{transform:translateY(-6px);opacity:1}
+@media (max-width:719px){
+.desk{display:none}.mob{display:block}
+.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.orbA{right:-40px;top:220px;width:230px;height:230px}
+.orbB{right:58%;top:330px;width:96px;height:96px}
+.orbC{right:42%;top:240px;width:44px;height:44px}
+}
+@keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.4)}70%{transform:translateY(-2px) scale(1.18)}100%{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pop{display:inline-block;animation:pop .28s ease-out}
+.caret{width:2px;height:26px;background:#101010;animation:blink 1s step-end infinite}
+.bad{animation:shake .4s ease}
+.otp:focus-within .now{box-shadow:0 0 0 4px #F4E526}
+@media (max-width:899px){.desk{display:none}.mob{display:block}}
+@keyframes drift{50%{transform:translate(26px,-22px) scale(1.08)}}
+@keyframes float{50%{transform:translateY(-16px)}}
+@keyframes sheen{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes splash{0%,75%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes fill{from{width:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app">
+<div style="position: relative; background: #FFFFFF; color: #101010; font-family: Manrope, sans-serif; font-size: 14px">
 
-<!-- Page layout. script.js draws it into #app -->
-<template id="dc">
-<div class="page-box">
-
-<div aria-hidden="true" class="page-box-2">
-<div class="page-box-3">
-<svg width="150" height="106" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" class="page-icon"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg>
-<div class="page-box-4">S&amp;I <em>collections</em></div>
-<div class="page-box-5"><div class="page-box-6"></div></div>
+<div aria-hidden="true" style="position: absolute; z-index: 20; left: 0; top: 0; right: 0; height: 100%; background: #FFFFFF; opacity: 0; visibility: hidden; pointer-events: none; animation: splash 2.2s ease">
+<div style="height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px">
+<svg width="150" height="106" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" style="flex-shrink: 0"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg>
+<div style="font-size: 34px; font-weight: 300; letter-spacing: -0.02em">S&amp;I <em>collections</em></div>
+<div style="width: 160px; height: 3px; border-radius: 2px; background: #F1F1EC; overflow: hidden"><div style="width: 160px; height: 3px; background: #E8DA1F; animation: fill 1.5s ease-in-out"></div></div>
 </div>
 </div>
 
-<header class="header-header">
-<div class="glass header-box">
-<a href="#top" aria-label="S and I Collections, home" class="header-link"><svg width="40" height="28" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" class="page-icon"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg><span class="header-label">S&amp;I<span class="wm header-label-2">collections</span></span></a>
-<nav aria-label="Main" class="desk header-nav"><a href="#categories">Categories</a><a href="#new">New in</a><a href="#story">Our story</a><a href="#join">Join</a><a href="#feedback">Feedback</a></nav>
-<div class="header-box-2">
-<button class="mob header-button" onclick="{{ toggleMenu }}" aria-label="Menu" aria-expanded="{{ menu }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
-<button onclick="{{ openAccount }}" aria-label="Account" class="header-button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></button>
-<button onclick="{{ toggleSaved }}" aria-label="Wishlist, {{ savedCount }} saved" aria-expanded="{{ savedOpen }}" class="header-button-2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg><span>{{ savedCount }}</span></button>
-<button onclick="{{ toggleCart }}" aria-label="Cart, {{ count }} items" aria-expanded="{{ cart }}" class="header-button-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"></path></svg><span>{{ count }}</span></button>
+<header style="position: sticky; top: 0; z-index: 10; box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 12px 16px 0">
+<div class="glass" style="height: 60px; box-sizing: border-box; padding: 0 6px 0 14px; border-radius: 30px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<a href="#top" aria-label="S and I Collections, home" style="display: flex; align-items: center; gap: 8px; white-space: nowrap"><svg width="40" height="28" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" style="flex-shrink: 0"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg><span style="line-height: 16px; font-size: 16px; font-weight: 600">S&amp;I<span class="wm" style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em">collections</span></span></a>
+<nav aria-label="Main" class="desk" style="gap: 24px; line-height: 44px; font-weight: 500"><a href="#categories">Categories</a><a href="#new">New in</a><a href="#story">Our story</a><a href="#join">Join</a><a href="#feedback">Feedback</a></nav>
+<div style="display: flex; gap: 2px">
+<button class="mob" aria-label="Menu" aria-expanded="false" style="width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
+<button aria-label="Account" style="width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></button>
+<button aria-label="Wishlist, 0 saved" aria-expanded="false" style="height: 44px; min-width: 44px; padding: 0 10px; display: flex; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 22px; background: #FFFFFF; font: inherit; font-weight: 600; color: #101010; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg><span>0</span></button>
+<button aria-label="Cart, 0 items" aria-expanded="false" style="height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 6px; border: 0; border-radius: 22px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"></path></svg><span>0</span></button>
 </div>
 </div>
-<sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}">
-<nav aria-label="Menu" class="glass header-nav-2"><a href="#categories" onclick="{{ closeAll }}">Categories</a><a href="#new" onclick="{{ closeAll }}">New in</a><a href="#story" onclick="{{ closeAll }}">Our story</a><a href="#join" onclick="{{ closeAll }}">Join</a><a href="#feedback" onclick="{{ closeAll }}">Feedback</a></nav>
-</sc-if>
+
 </header>
 
-<main id="top" class="page-main">
+<main id="top" style="box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 0 16px">
 
-<section class="hero-section">
-<div aria-hidden="true" class="hero-box"></div>
-<div aria-hidden="true" class="hero-box-2"></div>
-<div aria-hidden="true" class="drop orbA hero-box-3"></div>
-<div aria-hidden="true" class="drop orbB hero-box-4"></div>
-<div aria-hidden="true" class="drop orbC hero-box-5"></div>
-<h1 class="hero-headline">Less,<br>but <em>lovely.</em></h1>
-<div class="glass hero-box-6">
-<p class="hero-text">Everyday pieces for everyone. The first collection is on its way.</p>
-<div class="hero-box-7">
-<a href="#join" class="hero-link">Get early access</a>
-<a href="#categories" class="hero-link-2">Explore</a>
+<section style="position: relative; overflow: hidden; margin-top: 12px; min-height: 660px; box-sizing: border-box; padding: 48px 24px 24px; border-radius: 40px; background: #FFFDEB; display: flex; flex-direction: column; justify-content: space-between">
+<div aria-hidden="true" style="position: absolute; right: -80px; top: -60px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, #F7EC4A 0, rgba(247,236,74,0.55) 40%, rgba(247,236,74,0) 70%); animation: drift 12s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: -140px; bottom: -160px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, #FFF27A 0, rgba(255,242,122,0) 70%); animation: drift 15s ease-in-out infinite reverse"></div>
+<div aria-hidden="true" class="drop orbA" style="animation: float 9s ease-in-out infinite"></div>
+<div aria-hidden="true" class="drop orbB" style="animation: float 7s ease-in-out -2s infinite"></div>
+<div aria-hidden="true" class="drop orbC" style="animation: float 6s ease-in-out -4s infinite"></div>
+<h1 style="position: relative; margin: 0; font-size: clamp(56px, 11vw, 132px); line-height: 0.95; font-weight: 300; letter-spacing: -0.05em">Less,<br>but <em>lovely.</em></h1>
+<div class="glass" style="position: relative; align-self: flex-start; max-width: 440px; box-sizing: border-box; padding: 22px; border-radius: 30px">
+<p style="margin: 0 0 16px; font-size: 16px; line-height: 25px">Everyday pieces for everyone. The first collection is on its way.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="#join" style="line-height: 48px; padding: 0 24px; border-radius: 24px; background: #101010; color: #FFFFFF; font-weight: 600">Get early access</a>
+<a href="#categories" style="line-height: 46px; padding: 0 20px; border-radius: 24px; border: 1px solid #101010; font-weight: 600">Explore</a>
 </div>
 </div>
 </section>
 
-<section id="categories" class="categories-section">
-<h2 class="categories-title">Four things,<br><em>done well.</em></h2>
+<section id="categories" style="padding-top: 88px">
+<h2 style="margin: 0 0 24px; font-size: clamp(34px, 5vw, 56px); line-height: 1.05; font-weight: 300; letter-spacing: -0.035em">Four things,<br><em>done well.</em></h2>
 <div class="four">
-<a href="#join" class="tile categories-link">
-<span aria-hidden="true" class="categories-label"></span>
-<span class="categories-label-2">Cups</span>
+<a href="#join" class="tile" style="position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 28px; background: #F4E526; display: block">
+<span aria-hidden="true" style="position: absolute; box-sizing: border-box; aspect-ratio: 1 / 1; border-radius: 50%; right: -16%; top: -6%; width: 84%; background: #101010"></span>
+<span style="position: absolute; left: 12px; bottom: 12px; padding: 6px 16px; border-radius: 22px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; background: #101010; color: #FFFFFF">Cups</span>
 </a>
-<a href="#join" class="tile categories-link-2">
-<span aria-hidden="true" class="categories-label-3"></span>
-<span class="categories-label-4">Chains</span>
+<a href="#join" class="tile" style="position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 28px; background: #101010; display: block">
+<span aria-hidden="true" style="position: absolute; box-sizing: border-box; aspect-ratio: 1 / 1; border-radius: 50%; left: 16%; top: 12%; width: 96%; border: 20px solid #F4E526"></span>
+<span style="position: absolute; left: 12px; bottom: 12px; padding: 6px 16px; border-radius: 22px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; background: #F4E526; color: #101010">Chains</span>
 </a>
-<a href="#join" class="tile categories-link-2">
-<span aria-hidden="true" class="categories-label-5"></span>
-<span class="categories-label-6">Watches</span>
+<a href="#join" class="tile" style="position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 28px; background: #101010; display: block">
+<span aria-hidden="true" style="position: absolute; box-sizing: border-box; aspect-ratio: 1 / 1; border-radius: 50%; left: 13%; top: 12%; width: 74%; background: #FFFFFF; border: 12px solid #F4E526"></span>
+<span style="position: absolute; left: 12px; bottom: 12px; padding: 6px 16px; border-radius: 22px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; background: #FFFFFF; color: #101010">Watches</span>
 </a>
-<a href="#join" class="tile categories-link">
-<span aria-hidden="true" class="categories-label-7"></span>
-<span aria-hidden="true" class="categories-label-8"></span>
-<span class="categories-label-2">Bags</span>
+<a href="#join" class="tile" style="position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 28px; background: #F4E526; display: block">
+<span aria-hidden="true" style="position: absolute; box-sizing: border-box; aspect-ratio: 1 / 1; border-radius: 50%; right: 8%; top: 8%; width: 46%; background: #FFFFFF"></span>
+<span aria-hidden="true" style="position: absolute; box-sizing: border-box; aspect-ratio: 1 / 1; border-radius: 50%; left: 8%; top: 32%; width: 64%; background: #101010"></span>
+<span style="position: absolute; left: 12px; bottom: 12px; padding: 6px 16px; border-radius: 22px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; background: #101010; color: #FFFFFF">Bags</span>
 </a>
 </div>
 </section>
 
-<section id="new" class="categories-section">
-<h2 class="new-title">New <em>in</em></h2>
-<div class="new-box">
-<div class="glass new-box-2"><div class="new-box-3">Coming soon</div><button onclick="{{ save0 }}" aria-label="Save item 1 to wishlist" aria-pressed="{{ on0 }}" class="new-button"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ fill0 }}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button onclick="{{ add0 }}" class="new-button-2">Add to Cart</button></div>
-<div class="glass new-box-2"><div class="new-box-4">Coming soon</div><button onclick="{{ save1 }}" aria-label="Save item 2 to wishlist" aria-pressed="{{ on1 }}" class="new-button"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ fill1 }}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button onclick="{{ add1 }}" class="new-button-2">Add to Cart</button></div>
-<div class="glass new-box-2"><div class="new-box-5">Coming soon</div><button onclick="{{ save2 }}" aria-label="Save item 3 to wishlist" aria-pressed="{{ on2 }}" class="new-button"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ fill2 }}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button onclick="{{ add2 }}" class="new-button-2">Add to Cart</button></div>
-<div class="glass new-box-2"><div class="new-box-6">Coming soon</div><button onclick="{{ save3 }}" aria-label="Save item 4 to wishlist" aria-pressed="{{ on3 }}" class="new-button"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ fill3 }}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button onclick="{{ add3 }}" class="new-button-2">Add to Cart</button></div>
+<section id="new" style="padding-top: 88px">
+<h2 style="margin: 0 0 24px; text-align: center; font-size: clamp(34px, 5vw, 56px); font-weight: 300; letter-spacing: -0.035em">New <em>in</em></h2>
+<div style="max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div class="glass" style="padding: 8px; border-radius: 26px"><div style="aspect-ratio: 4 / 5; border-radius: 20px; background: linear-gradient(110deg, #E9E9E1 40%, #FFF27A 50%, #E9E9E1 60%); background-size: 200% 100%; animation: sheen 4s linear infinite; display: flex; align-items: center; justify-content: center; color: #101010; font-weight: 600">Coming soon</div><button aria-label="Save item 1 to wishlist" aria-pressed="false" style="position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #FFFFFF; color: #101010; box-shadow: 0 6px 16px rgba(16,16,16,0.12); cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button style="margin-top: 8px; width: 100%; height: 46px; border: 0; border-radius: 23px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Add to Cart</button></div>
+<div class="glass" style="padding: 8px; border-radius: 26px"><div style="aspect-ratio: 4 / 5; border-radius: 20px; background: linear-gradient(110deg, #E9E9E1 40%, #FFF27A 50%, #E9E9E1 60%); background-size: 200% 100%; animation: sheen 4s linear -1s infinite; display: flex; align-items: center; justify-content: center; color: #101010; font-weight: 600">Coming soon</div><button aria-label="Save item 2 to wishlist" aria-pressed="false" style="position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #FFFFFF; color: #101010; box-shadow: 0 6px 16px rgba(16,16,16,0.12); cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button style="margin-top: 8px; width: 100%; height: 46px; border: 0; border-radius: 23px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Add to Cart</button></div>
+<div class="glass" style="padding: 8px; border-radius: 26px"><div style="aspect-ratio: 4 / 5; border-radius: 20px; background: linear-gradient(110deg, #E9E9E1 40%, #FFF27A 50%, #E9E9E1 60%); background-size: 200% 100%; animation: sheen 4s linear -2s infinite; display: flex; align-items: center; justify-content: center; color: #101010; font-weight: 600">Coming soon</div><button aria-label="Save item 3 to wishlist" aria-pressed="false" style="position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #FFFFFF; color: #101010; box-shadow: 0 6px 16px rgba(16,16,16,0.12); cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button style="margin-top: 8px; width: 100%; height: 46px; border: 0; border-radius: 23px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Add to Cart</button></div>
+<div class="glass" style="padding: 8px; border-radius: 26px"><div style="aspect-ratio: 4 / 5; border-radius: 20px; background: linear-gradient(110deg, #E9E9E1 40%, #FFF27A 50%, #E9E9E1 60%); background-size: 200% 100%; animation: sheen 4s linear -3s infinite; display: flex; align-items: center; justify-content: center; color: #101010; font-weight: 600">Coming soon</div><button aria-label="Save item 4 to wishlist" aria-pressed="false" style="position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #FFFFFF; color: #101010; box-shadow: 0 6px 16px rgba(16,16,16,0.12); cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button style="margin-top: 8px; width: 100%; height: 46px; border: 0; border-radius: 23px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Add to Cart</button></div>
 </div>
 </section>
 
-<section id="story" class="story-section">
-<p class="story-text">No labels, no rules. Just pieces that feel like <em class="story-em">you.</em></p>
+<section id="story" style="margin-top: 88px; padding: 72px 24px; border-radius: 40px; background: #101010; color: #FFFFFF; text-align: center">
+<p style="margin: 0 auto; max-width: 820px; font-size: clamp(32px, 5.5vw, 64px); line-height: 1.12; font-weight: 300; letter-spacing: -0.035em">No labels, no rules. Just pieces that feel like <em style="color: #F7EC4A">you.</em></p>
 </section>
 
-<section id="join" class="join-section">
-<div aria-hidden="true" class="drop join-box"></div>
-<div aria-hidden="true" class="drop join-box-2"></div>
-<div class="glass join-box-3">
-<h2 class="join-title">Be <em>first.</em></h2>
-<p class="join-text">Leave your email to hear when we open.</p>
-<div class="hero-box-7">
-<input type="email" aria-label="Email address" placeholder="Your email" class="join-input">
-<button onclick="{{ join }}" class="join-button">Join</button>
+<section id="join" style="position: relative; overflow: hidden; margin-top: 16px; padding: 56px 16px; border-radius: 40px; background: #F7EC4A">
+<div aria-hidden="true" class="drop" style="left: -40px; top: -40px; width: 180px; height: 180px"></div>
+<div aria-hidden="true" class="drop" style="right: -60px; bottom: -70px; width: 240px; height: 240px"></div>
+<div class="glass" style="position: relative; max-width: 480px; margin: 0 auto; box-sizing: border-box; padding: 32px 22px; border-radius: 32px; text-align: center">
+<h2 style="margin: 0 0 8px; font-size: 34px; font-weight: 300; letter-spacing: -0.03em">Be <em>first.</em></h2>
+<p style="margin: 0 0 20px; line-height: 22px">Leave your email to hear when we open.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<input type="email" aria-label="Email address" placeholder="Your email" style="flex: 1 1 200px; min-width: 0; height: 50px; box-sizing: border-box; padding: 0 20px; border: 0; border-radius: 25px; background: #FFFFFF; font: inherit; color: #101010">
+<button style="flex: 1 0 auto; height: 50px; padding: 0 26px; border: 0; border-radius: 25px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Join</button>
 </div>
-<sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}"><p role="status" class="join-text-2">Demo only: your email was not saved.</p></sc-if>
+
 </div>
 </section>
-<section id="feedback" class="feedback-section">
-<div class="feedback-box">
-<h2 class="feedback-title">Your <em>feedback</em></h2>
-<p class="feedback-text">Tell us what you think. It comes straight to us on WhatsApp.</p>
-<div class="feedback-box-2"><button onclick="{{ rate1 }}" aria-label="1 out of 5 stars" aria-pressed="{{ is1 }}" class="feedback-button"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star1 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button onclick="{{ rate2 }}" aria-label="2 out of 5 stars" aria-pressed="{{ is2 }}" class="feedback-button"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star2 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button onclick="{{ rate3 }}" aria-label="3 out of 5 stars" aria-pressed="{{ is3 }}" class="feedback-button"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star3 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button onclick="{{ rate4 }}" aria-label="4 out of 5 stars" aria-pressed="{{ is4 }}" class="feedback-button"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star4 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button onclick="{{ rate5 }}" aria-label="5 out of 5 stars" aria-pressed="{{ is5 }}" class="feedback-button"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star5 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button></div>
-<label class="feedback-field">Message<textarea rows="4" value="{{ fbText }}" onchange="{{ setFbText }}" class="feedback-textarea"></textarea></label>
-<label class="feedback-field-2">Name (optional)<input type="text" autocomplete="name" value="{{ fbName }}" onchange="{{ setFbName }}" class="feedback-input"></label>
-<a href="{{ fbLink }}" target="_blank" rel="noopener" onclick="{{ sendFeedback }}" class="feedback-link">Send feedback on WhatsApp</a>
-<sc-if value="{{ fbHasNote }}" hint-placeholder-val="{{ false }}"><p role="status" class="feedback-text-2">{{ fbNote }}</p></sc-if>
+<section id="feedback" style="margin-top: 16px; padding: 56px 16px; border-radius: 40px; border: 2px solid #101010">
+<div style="max-width: 480px; margin: 0 auto">
+<h2 style="margin: 0 0 8px; text-align: center; font-size: 34px; font-weight: 300; letter-spacing: -0.03em">Your <em>feedback</em></h2>
+<p style="margin: 0 0 16px; text-align: center; line-height: 22px">Tell us what you think. It comes straight to us on WhatsApp.</p>
+<div style="display: flex; justify-content: center; margin-bottom: 16px"><button aria-label="1 out of 5 stars" aria-pressed="false" style="width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button aria-label="2 out of 5 stars" aria-pressed="false" style="width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button aria-label="3 out of 5 stars" aria-pressed="false" style="width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button aria-label="4 out of 5 stars" aria-pressed="false" style="width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button aria-label="5 out of 5 stars" aria-pressed="false" style="width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button></div>
+<label style="display: block; font-weight: 600">Message<textarea rows="4" style="width: 100%; box-sizing: border-box; margin-top: 6px; border: 1px solid #8A8A80; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; padding: 14px 18px; border-radius: 22px; resize: vertical; font-weight: 400"></textarea></label>
+<label style="display: block; margin-top: 12px; font-weight: 600">Name (optional)<input type="text" autocomplete="name" style="width: 100%; box-sizing: border-box; margin-top: 6px; border: 1px solid #8A8A80; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; height: 50px; padding: 0 18px; border-radius: 25px; font-weight: 400"></label>
+<a href="https://wa.me/2347036676981?text=Feedback%2C%20S%26I%20Collections%0A" target="_blank" rel="noopener" style="margin-top: 16px; display: block; height: 54px; line-height: 54px; text-align: center; border-radius: 27px; background: #101010; color: #FFFFFF; font-size: 15px; font-weight: 600">Send feedback on WhatsApp</a>
+
 </div>
 </section>
 </main>
 
-<footer class="footer-footer">
-<div class="footer-box">
+<footer style="box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 64px 16px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-bottom: 24px; border-bottom: 1px solid #E9E9E2; line-height: 28px">
 <a href="tel:+2347036676981">Call 0703 667 6981</a><a href="https://wa.me/2347036676981">WhatsApp us</a><a href="mailto:ifeoluwaamoo16@gmail.com">ifeoluwaamoo16@gmail.com</a>
 </div>
-<div class="footer-box-2"><svg width="110" height="78" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" class="page-icon"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg></div>
-<div class="footer-box-3">S&amp;I <em>collections</em></div>
+<div style="padding-top: 32px; display: flex; justify-content: center"><svg width="110" height="78" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" style="flex-shrink: 0"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg></div>
+<div style="padding-top: 8px; text-align: center; font-size: clamp(34px, 10.5vw, 128px); line-height: 1.1; font-weight: 300; letter-spacing: -0.05em; white-space: nowrap">S&amp;I <em>collections</em></div>
+</footer>
+
+
+
+
+
+</div>
+</div>
+<template id="dc">
+<div style="position: relative; background: #FFFFFF; color: #101010; font-family: Manrope, sans-serif; font-size: 14px">
+
+<div aria-hidden="true" style="position: absolute; z-index: 20; left: 0; top: 0; right: 0; height: 100%; background: #FFFFFF; opacity: 0; visibility: hidden; pointer-events: none; animation: splash 2.2s ease">
+<div style="height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px">
+<svg width="150" height="106" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" style="flex-shrink: 0"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg>
+<div style="font-size: 34px; font-weight: 300; letter-spacing: -0.02em">S&amp;I <em>collections</em></div>
+<div style="width: 160px; height: 3px; border-radius: 2px; background: #F1F1EC; overflow: hidden"><div style="width: 160px; height: 3px; background: #E8DA1F; animation: fill 1.5s ease-in-out"></div></div>
+</div>
+</div>
+
+<header style="position: sticky; top: 0; z-index: 10; box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 12px 16px 0">
+<div class="glass" style="height: 60px; box-sizing: border-box; padding: 0 6px 0 14px; border-radius: 30px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<a href="#top" aria-label="S and I Collections, home" style="display: flex; align-items: center; gap: 8px; white-space: nowrap"><svg width="40" height="28" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" style="flex-shrink: 0"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg><span style="line-height: 16px; font-size: 16px; font-weight: 600">S&amp;I<span class="wm" style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em">collections</span></span></a>
+<nav aria-label="Main" class="desk" style="gap: 24px; line-height: 44px; font-weight: 500"><a href="#categories">Categories</a><a href="#new">New in</a><a href="#story">Our story</a><a href="#join">Join</a><a href="#feedback">Feedback</a></nav>
+<div style="display: flex; gap: 2px">
+<button class="mob" onClick="{{ toggleMenu }}" aria-label="Menu" aria-expanded="{{ menu }}" style="width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
+<button onClick="{{ openAccount }}" aria-label="Account" style="width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></button>
+<button onClick="{{ toggleSaved }}" aria-label="Wishlist, {{ savedCount }} saved" aria-expanded="{{ savedOpen }}" style="height: 44px; min-width: 44px; padding: 0 10px; display: flex; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 22px; background: #FFFFFF; font: inherit; font-weight: 600; color: #101010; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg><span>{{ savedCount }}</span></button>
+<button onClick="{{ toggleCart }}" aria-label="Cart, {{ count }} items" aria-expanded="{{ cart }}" style="height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 6px; border: 0; border-radius: 22px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"></path></svg><span>{{ count }}</span></button>
+</div>
+</div>
+<sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Menu" class="glass" style="margin-top: 8px; border-radius: 24px; padding: 8px 22px; display: flex; flex-direction: column; line-height: 48px; font-size: 18px; background: rgba(255,255,255,0.95)"><a href="#categories" onClick="{{ closeAll }}">Categories</a><a href="#new" onClick="{{ closeAll }}">New in</a><a href="#story" onClick="{{ closeAll }}">Our story</a><a href="#join" onClick="{{ closeAll }}">Join</a><a href="#feedback" onClick="{{ closeAll }}">Feedback</a></nav>
+</sc-if>
+</header>
+
+<main id="top" style="box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 0 16px">
+
+<section style="position: relative; overflow: hidden; margin-top: 12px; min-height: 660px; box-sizing: border-box; padding: 48px 24px 24px; border-radius: 40px; background: #FFFDEB; display: flex; flex-direction: column; justify-content: space-between">
+<div aria-hidden="true" style="position: absolute; right: -80px; top: -60px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, #F7EC4A 0, rgba(247,236,74,0.55) 40%, rgba(247,236,74,0) 70%); animation: drift 12s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: -140px; bottom: -160px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, #FFF27A 0, rgba(255,242,122,0) 70%); animation: drift 15s ease-in-out infinite reverse"></div>
+<div aria-hidden="true" class="drop orbA" style="animation: float 9s ease-in-out infinite"></div>
+<div aria-hidden="true" class="drop orbB" style="animation: float 7s ease-in-out -2s infinite"></div>
+<div aria-hidden="true" class="drop orbC" style="animation: float 6s ease-in-out -4s infinite"></div>
+<h1 style="position: relative; margin: 0; font-size: clamp(56px, 11vw, 132px); line-height: 0.95; font-weight: 300; letter-spacing: -0.05em">Less,<br>but <em>lovely.</em></h1>
+<div class="glass" style="position: relative; align-self: flex-start; max-width: 440px; box-sizing: border-box; padding: 22px; border-radius: 30px">
+<p style="margin: 0 0 16px; font-size: 16px; line-height: 25px">Everyday pieces for everyone. The first collection is on its way.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="#join" style="line-height: 48px; padding: 0 24px; border-radius: 24px; background: #101010; color: #FFFFFF; font-weight: 600">Get early access</a>
+<a href="#categories" style="line-height: 46px; padding: 0 20px; border-radius: 24px; border: 1px solid #101010; font-weight: 600">Explore</a>
+</div>
+</div>
+</section>
+
+<section id="categories" style="padding-top: 88px">
+<h2 style="margin: 0 0 24px; font-size: clamp(34px, 5vw, 56px); line-height: 1.05; font-weight: 300; letter-spacing: -0.035em">Four things,<br><em>done well.</em></h2>
+<div class="four">
+<a href="#join" class="tile" style="position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 28px; background: #F4E526; display: block">
+<span aria-hidden="true" style="position: absolute; box-sizing: border-box; aspect-ratio: 1 / 1; border-radius: 50%; right: -16%; top: -6%; width: 84%; background: #101010"></span>
+<span style="position: absolute; left: 12px; bottom: 12px; padding: 6px 16px; border-radius: 22px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; background: #101010; color: #FFFFFF">Cups</span>
+</a>
+<a href="#join" class="tile" style="position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 28px; background: #101010; display: block">
+<span aria-hidden="true" style="position: absolute; box-sizing: border-box; aspect-ratio: 1 / 1; border-radius: 50%; left: 16%; top: 12%; width: 96%; border: 20px solid #F4E526"></span>
+<span style="position: absolute; left: 12px; bottom: 12px; padding: 6px 16px; border-radius: 22px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; background: #F4E526; color: #101010">Chains</span>
+</a>
+<a href="#join" class="tile" style="position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 28px; background: #101010; display: block">
+<span aria-hidden="true" style="position: absolute; box-sizing: border-box; aspect-ratio: 1 / 1; border-radius: 50%; left: 13%; top: 12%; width: 74%; background: #FFFFFF; border: 12px solid #F4E526"></span>
+<span style="position: absolute; left: 12px; bottom: 12px; padding: 6px 16px; border-radius: 22px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; background: #FFFFFF; color: #101010">Watches</span>
+</a>
+<a href="#join" class="tile" style="position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 28px; background: #F4E526; display: block">
+<span aria-hidden="true" style="position: absolute; box-sizing: border-box; aspect-ratio: 1 / 1; border-radius: 50%; right: 8%; top: 8%; width: 46%; background: #FFFFFF"></span>
+<span aria-hidden="true" style="position: absolute; box-sizing: border-box; aspect-ratio: 1 / 1; border-radius: 50%; left: 8%; top: 32%; width: 64%; background: #101010"></span>
+<span style="position: absolute; left: 12px; bottom: 12px; padding: 6px 16px; border-radius: 22px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; background: #101010; color: #FFFFFF">Bags</span>
+</a>
+</div>
+</section>
+
+<section id="new" style="padding-top: 88px">
+<h2 style="margin: 0 0 24px; text-align: center; font-size: clamp(34px, 5vw, 56px); font-weight: 300; letter-spacing: -0.035em">New <em>in</em></h2>
+<div style="max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div class="glass" style="padding: 8px; border-radius: 26px"><div style="aspect-ratio: 4 / 5; border-radius: 20px; background: linear-gradient(110deg, #E9E9E1 40%, #FFF27A 50%, #E9E9E1 60%); background-size: 200% 100%; animation: sheen 4s linear infinite; display: flex; align-items: center; justify-content: center; color: #101010; font-weight: 600">Coming soon</div><button onClick="{{ save0 }}" aria-label="Save item 1 to wishlist" aria-pressed="{{ on0 }}" style="position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #FFFFFF; color: #101010; box-shadow: 0 6px 16px rgba(16,16,16,0.12); cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ fill0 }}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button onClick="{{ add0 }}" style="margin-top: 8px; width: 100%; height: 46px; border: 0; border-radius: 23px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Add to Cart</button></div>
+<div class="glass" style="padding: 8px; border-radius: 26px"><div style="aspect-ratio: 4 / 5; border-radius: 20px; background: linear-gradient(110deg, #E9E9E1 40%, #FFF27A 50%, #E9E9E1 60%); background-size: 200% 100%; animation: sheen 4s linear -1s infinite; display: flex; align-items: center; justify-content: center; color: #101010; font-weight: 600">Coming soon</div><button onClick="{{ save1 }}" aria-label="Save item 2 to wishlist" aria-pressed="{{ on1 }}" style="position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #FFFFFF; color: #101010; box-shadow: 0 6px 16px rgba(16,16,16,0.12); cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ fill1 }}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button onClick="{{ add1 }}" style="margin-top: 8px; width: 100%; height: 46px; border: 0; border-radius: 23px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Add to Cart</button></div>
+<div class="glass" style="padding: 8px; border-radius: 26px"><div style="aspect-ratio: 4 / 5; border-radius: 20px; background: linear-gradient(110deg, #E9E9E1 40%, #FFF27A 50%, #E9E9E1 60%); background-size: 200% 100%; animation: sheen 4s linear -2s infinite; display: flex; align-items: center; justify-content: center; color: #101010; font-weight: 600">Coming soon</div><button onClick="{{ save2 }}" aria-label="Save item 3 to wishlist" aria-pressed="{{ on2 }}" style="position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #FFFFFF; color: #101010; box-shadow: 0 6px 16px rgba(16,16,16,0.12); cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ fill2 }}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button onClick="{{ add2 }}" style="margin-top: 8px; width: 100%; height: 46px; border: 0; border-radius: 23px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Add to Cart</button></div>
+<div class="glass" style="padding: 8px; border-radius: 26px"><div style="aspect-ratio: 4 / 5; border-radius: 20px; background: linear-gradient(110deg, #E9E9E1 40%, #FFF27A 50%, #E9E9E1 60%); background-size: 200% 100%; animation: sheen 4s linear -3s infinite; display: flex; align-items: center; justify-content: center; color: #101010; font-weight: 600">Coming soon</div><button onClick="{{ save3 }}" aria-label="Save item 4 to wishlist" aria-pressed="{{ on3 }}" style="position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #FFFFFF; color: #101010; box-shadow: 0 6px 16px rgba(16,16,16,0.12); cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ fill3 }}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"></path></svg></button><button onClick="{{ add3 }}" style="margin-top: 8px; width: 100%; height: 46px; border: 0; border-radius: 23px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Add to Cart</button></div>
+</div>
+</section>
+
+<section id="story" style="margin-top: 88px; padding: 72px 24px; border-radius: 40px; background: #101010; color: #FFFFFF; text-align: center">
+<p style="margin: 0 auto; max-width: 820px; font-size: clamp(32px, 5.5vw, 64px); line-height: 1.12; font-weight: 300; letter-spacing: -0.035em">No labels, no rules. Just pieces that feel like <em style="color: #F7EC4A">you.</em></p>
+</section>
+
+<section id="join" style="position: relative; overflow: hidden; margin-top: 16px; padding: 56px 16px; border-radius: 40px; background: #F7EC4A">
+<div aria-hidden="true" class="drop" style="left: -40px; top: -40px; width: 180px; height: 180px"></div>
+<div aria-hidden="true" class="drop" style="right: -60px; bottom: -70px; width: 240px; height: 240px"></div>
+<div class="glass" style="position: relative; max-width: 480px; margin: 0 auto; box-sizing: border-box; padding: 32px 22px; border-radius: 32px; text-align: center">
+<h2 style="margin: 0 0 8px; font-size: 34px; font-weight: 300; letter-spacing: -0.03em">Be <em>first.</em></h2>
+<p style="margin: 0 0 20px; line-height: 22px">Leave your email to hear when we open.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<input type="email" aria-label="Email address" placeholder="Your email" style="flex: 1 1 200px; min-width: 0; height: 50px; box-sizing: border-box; padding: 0 20px; border: 0; border-radius: 25px; background: #FFFFFF; font: inherit; color: #101010">
+<button onClick="{{ join }}" style="flex: 1 0 auto; height: 50px; padding: 0 26px; border: 0; border-radius: 25px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Join</button>
+</div>
+<sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 14px 0 0">Demo only: your email was not saved.</p></sc-if>
+</div>
+</section>
+<section id="feedback" style="margin-top: 16px; padding: 56px 16px; border-radius: 40px; border: 2px solid #101010">
+<div style="max-width: 480px; margin: 0 auto">
+<h2 style="margin: 0 0 8px; text-align: center; font-size: 34px; font-weight: 300; letter-spacing: -0.03em">Your <em>feedback</em></h2>
+<p style="margin: 0 0 16px; text-align: center; line-height: 22px">Tell us what you think. It comes straight to us on WhatsApp.</p>
+<div style="display: flex; justify-content: center; margin-bottom: 16px"><button onClick="{{ rate1 }}" aria-label="1 out of 5 stars" aria-pressed="{{ is1 }}" style="width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star1 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button onClick="{{ rate2 }}" aria-label="2 out of 5 stars" aria-pressed="{{ is2 }}" style="width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star2 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button onClick="{{ rate3 }}" aria-label="3 out of 5 stars" aria-pressed="{{ is3 }}" style="width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star3 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button onClick="{{ rate4 }}" aria-label="4 out of 5 stars" aria-pressed="{{ is4 }}" style="width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star4 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button><button onClick="{{ rate5 }}" aria-label="5 out of 5 stars" aria-pressed="{{ is5 }}" style="width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #101010; cursor: pointer"><svg width="34" height="34" viewBox="0 0 24 24" fill="{{ star5 }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button></div>
+<label style="display: block; font-weight: 600">Message<textarea rows="4" value="{{ fbText }}" onChange="{{ setFbText }}" style="width: 100%; box-sizing: border-box; margin-top: 6px; border: 1px solid #8A8A80; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; padding: 14px 18px; border-radius: 22px; resize: vertical; font-weight: 400"></textarea></label>
+<label style="display: block; margin-top: 12px; font-weight: 600">Name (optional)<input type="text" autocomplete="name" value="{{ fbName }}" onChange="{{ setFbName }}" style="width: 100%; box-sizing: border-box; margin-top: 6px; border: 1px solid #8A8A80; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; height: 50px; padding: 0 18px; border-radius: 25px; font-weight: 400"></label>
+<a href="{{ fbLink }}" target="_blank" rel="noopener" onClick="{{ sendFeedback }}" style="margin-top: 16px; display: block; height: 54px; line-height: 54px; text-align: center; border-radius: 27px; background: #101010; color: #FFFFFF; font-size: 15px; font-weight: 600">Send feedback on WhatsApp</a>
+<sc-if value="{{ fbHasNote }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 12px 0 0; text-align: center; font-weight: 600">{{ fbNote }}</p></sc-if>
+</div>
+</section>
+</main>
+
+<footer style="box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 64px 16px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-bottom: 24px; border-bottom: 1px solid #E9E9E2; line-height: 28px">
+<a href="tel:+2347036676981">Call 0703 667 6981</a><a href="https://wa.me/2347036676981">WhatsApp us</a><a href="mailto:ifeoluwaamoo16@gmail.com">ifeoluwaamoo16@gmail.com</a>
+</div>
+<div style="padding-top: 32px; display: flex; justify-content: center"><svg width="110" height="78" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" style="flex-shrink: 0"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg></div>
+<div style="padding-top: 8px; text-align: center; font-size: clamp(34px, 10.5vw, 128px); line-height: 1.1; font-weight: 300; letter-spacing: -0.05em; white-space: nowrap">S&amp;I <em>collections</em></div>
 </footer>
 
 <sc-if value="{{ cart }}" hint-placeholder-val="{{ false }}">
-<div class="page-box-7">
-<button aria-label="Close cart" onclick="{{ closeAll }}" class="page-button"></button>
-<aside role="dialog" aria-label="Your cart" class="cart-drawer">
-<div class="cart-box">
-<h2 class="cart-title">Your <em>cart</em></h2>
-<button onclick="{{ closeAll }}" class="cart-button">Close</button>
+<div style="position: fixed; z-index: 30; top: 0; right: 0; bottom: 0; left: 0; display: flex; background: rgba(16,16,16,0.32)">
+<button aria-label="Close cart" onClick="{{ closeAll }}" style="flex: 1 1 0; border: 0; background: transparent; cursor: pointer"></button>
+<aside role="dialog" aria-label="Your cart" style="width: min(400px, 92%); height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 20px; border-radius: 32px 0 0 32px; background: #FFFFFF; box-shadow: -20px 0 50px rgba(16,16,16,0.16)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 26px; font-weight: 300; letter-spacing: -0.03em">Your <em>cart</em></h2>
+<button onClick="{{ closeAll }}" style="height: 44px; padding: 0 16px; border: 1px solid #E5E5DE; border-radius: 22px; background: #FFFFFF; font: inherit; color: #101010; cursor: pointer">Close</button>
 </div>
 
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ true }}">
-<div class="cart-box-2">
-<div aria-hidden="true" class="cart-box-3"></div>
-<div class="cart-box-4">Your cart is empty</div>
-<a href="#new" onclick="{{ closeAll }}" class="cart-link">Keep browsing</a>
+<div style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center">
+<div aria-hidden="true" style="width: 88px; height: 88px; border-radius: 50%; background: #F7EC4A"></div>
+<div style="font-size: 18px; font-weight: 600">Your cart is empty</div>
+<a href="#new" onClick="{{ closeAll }}" style="line-height: 46px; padding: 0 24px; border-radius: 23px; background: #101010; color: #FFFFFF; font-weight: 600">Keep browsing</a>
 </div>
 </sc-if>
 
 <sc-if value="{{ filled }}" hint-placeholder-val="{{ false }}">
-<div class="cart-box-5">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; margin-top: 12px">
 <sc-for list="{{ lines }}" as="line" hint-placeholder-count="1">
-<div class="cart-box-6">
-<div aria-hidden="true" class="cart-box-7"></div>
-<div class="cart-box-8">
-<div class="cart-box-9"><span>{{ line.name }}</span><span class="cart-label">₦[price]</span></div>
-<div class="cart-box-10">
-<div class="cart-box-11">
-<button aria-label="Remove one" onclick="{{ line.less }}" class="cart-button-2">−</button>
-<span class="cart-label-2">{{ line.qty }}</span>
-<button aria-label="Add one more" onclick="{{ line.more }}" class="cart-button-2">+</button>
+<div style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #EDEDE6">
+<div aria-hidden="true" style="flex: 0 0 72px; height: 90px; border-radius: 16px; background: #FFF9B8"></div>
+<div style="flex: 1 1 0; min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-weight: 600"><span>{{ line.name }}</span><span style="font-weight: 400">₦[price]</span></div>
+<div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; border-radius: 23px; background: #F4F4EF">
+<button aria-label="Remove one" onClick="{{ line.less }}" style="width: 44px; height: 44px; border: 0; background: none; font: inherit; font-size: 18px; color: #101010; cursor: pointer">−</button>
+<span style="min-width: 24px; text-align: center; font-weight: 600">{{ line.qty }}</span>
+<button aria-label="Add one more" onClick="{{ line.more }}" style="width: 44px; height: 44px; border: 0; background: none; font: inherit; font-size: 18px; color: #101010; cursor: pointer">+</button>
 </div>
-<button onclick="{{ line.remove }}" class="cart-button-3">Remove</button>
+<button onClick="{{ line.remove }}" style="height: 44px; border: 0; background: none; font: inherit; text-decoration: underline; color: #55554F; cursor: pointer">Remove</button>
 </div>
 </div>
 </div>
 </sc-for>
 </div>
-<div class="cart-box-12">
-<div class="cart-box-13"><span>Subtotal</span><span>₦[total]</span></div>
-<p class="cart-text">Delivery is added at checkout.</p>
-<button onclick="{{ checkout }}" class="cart-button-4">Checkout</button>
+<div style="padding-top: 16px">
+<div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 600"><span>Subtotal</span><span>₦[total]</span></div>
+<p style="margin: 6px 0 14px; color: #55554F">Delivery is added at checkout.</p>
+<button onClick="{{ checkout }}" style="width: 100%; height: 54px; border: 0; border-radius: 27px; background: #101010; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Checkout</button>
 </div>
 </sc-if>
 </aside>
@@ -174,29 +327,29 @@
 </sc-if>
 
 <sc-if value="{{ savedOpen }}" hint-placeholder-val="{{ false }}">
-<div class="page-box-7">
-<button aria-label="Close wishlist" onclick="{{ closeAll }}" class="page-button"></button>
-<aside role="dialog" aria-label="Your wishlist" class="cart-drawer">
-<div class="cart-box">
-<h2 class="cart-title">Your <em>wishlist</em></h2>
-<button onclick="{{ closeAll }}" class="cart-button">Close</button>
+<div style="position: fixed; z-index: 30; top: 0; right: 0; bottom: 0; left: 0; display: flex; background: rgba(16,16,16,0.32)">
+<button aria-label="Close wishlist" onClick="{{ closeAll }}" style="flex: 1 1 0; border: 0; background: transparent; cursor: pointer"></button>
+<aside role="dialog" aria-label="Your wishlist" style="width: min(400px, 92%); height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 20px; border-radius: 32px 0 0 32px; background: #FFFFFF; box-shadow: -20px 0 50px rgba(16,16,16,0.16)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 26px; font-weight: 300; letter-spacing: -0.03em">Your <em>wishlist</em></h2>
+<button onClick="{{ closeAll }}" style="height: 44px; padding: 0 16px; border: 1px solid #E5E5DE; border-radius: 22px; background: #FFFFFF; font: inherit; color: #101010; cursor: pointer">Close</button>
 </div>
 <sc-if value="{{ noneSaved }}" hint-placeholder-val="{{ true }}">
-<div class="cart-box-2">
-<div class="cart-box-4">Nothing saved yet</div>
-<div class="wishlist-box">Tap a heart to keep it here.</div>
-<a href="#new" onclick="{{ closeAll }}" class="cart-link">Keep browsing</a>
+<div style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center">
+<div style="font-size: 18px; font-weight: 600">Nothing saved yet</div>
+<div style="color: #55554F">Tap a heart to keep it here.</div>
+<a href="#new" onClick="{{ closeAll }}" style="line-height: 46px; padding: 0 24px; border-radius: 23px; background: #101010; color: #FFFFFF; font-weight: 600">Keep browsing</a>
 </div>
 </sc-if>
-<div class="wishlist-box-2">
+<div style="flex: 0 1 auto; min-height: 0; overflow-y: auto; margin-top: 12px">
 <sc-for list="{{ savedLines }}" as="item" hint-placeholder-count="1">
-<div class="cart-box-6">
-<div aria-hidden="true" class="cart-box-7"></div>
-<div class="cart-box-8">
-<div class="cart-box-9"><span>{{ item.name }}</span><span class="cart-label">₦[price]</span></div>
-<div class="wishlist-box-3">
-<button onclick="{{ item.move }}" class="wishlist-button">Move to cart</button>
-<button onclick="{{ item.remove }}" class="cart-button-3">Remove</button>
+<div style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #EDEDE6">
+<div aria-hidden="true" style="flex: 0 0 72px; height: 90px; border-radius: 16px; background: #FFF9B8"></div>
+<div style="flex: 1 1 0; min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-weight: 600"><span>{{ item.name }}</span><span style="font-weight: 400">₦[price]</span></div>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px">
+<button onClick="{{ item.move }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #101010; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Move to cart</button>
+<button onClick="{{ item.remove }}" style="height: 44px; border: 0; background: none; font: inherit; text-decoration: underline; color: #55554F; cursor: pointer">Remove</button>
 </div>
 </div>
 </div>
@@ -206,30 +359,30 @@
 </div>
 </sc-if>
 <sc-if value="{{ authOpen }}" hint-placeholder-val="{{ false }}">
-<div class="page-box-7">
-<button aria-label="Close account" onclick="{{ closeAll }}" class="page-button"></button>
-<aside role="dialog" aria-label="Account and checkout" class="account-drawer">
-<div class="cart-box"><svg width="48" height="34" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" class="page-icon"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg><button onclick="{{ closeAll }}" class="cart-button">Close</button></div>
+<div style="position: fixed; z-index: 30; top: 0; right: 0; bottom: 0; left: 0; display: flex; background: rgba(16,16,16,0.32)">
+<button aria-label="Close account" onClick="{{ closeAll }}" style="flex: 1 1 0; border: 0; background: transparent; cursor: pointer"></button>
+<aside role="dialog" aria-label="Account and checkout" style="width: min(400px, 92%); height: 100%; box-sizing: border-box; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 32px 0 0 32px; background: #FFFFFF">
+<div style="display: flex; align-items: center; justify-content: space-between"><svg width="48" height="34" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" style="flex-shrink: 0"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg><button onClick="{{ closeAll }}" style="height: 44px; padding: 0 16px; border: 1px solid #E5E5DE; border-radius: 22px; background: #FFFFFF; font: inherit; color: #101010; cursor: pointer">Close</button></div>
 
 <sc-if value="{{ isDetails }}" hint-placeholder-val="{{ true }}">
-<h3 class="account-heading">{{ formTitle }}</h3>
-<p class="account-text">We will confirm your number with a one-time code.</p>
-<sc-if value="{{ isSignup }}"><label class="account-field">Full name<input type="text" autocomplete="name" value="{{ name }}" onchange="{{ setName }}" class="account-input"></label>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">{{ formTitle }}</h3>
+<p style="margin: 0; line-height: 22px; color: #55554F">We will confirm your number with a one-time code.</p>
+<sc-if value="{{ isSignup }}"><label style="font-weight: 600">Full name<input type="text" autocomplete="name" value="{{ name }}" onChange="{{ setName }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
 </sc-if>
-<label class="account-field">Phone number<input type="tel" autocomplete="tel" placeholder="0803 000 0000" value="{{ phone }}" onchange="{{ setPhone }}" class="account-input"></label>
-<sc-if value="{{ isSignup }}"><label class="account-field">Email<input type="email" autocomplete="email" value="{{ email }}" onchange="{{ setEmail }}" class="account-input"></label>
+<label style="font-weight: 600">Phone number<input type="tel" autocomplete="tel" placeholder="0803 000 0000" value="{{ phone }}" onChange="{{ setPhone }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
+<sc-if value="{{ isSignup }}"><label style="font-weight: 600">Email<input type="email" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
 </sc-if>
-<button onclick="{{ sendCode }}" class="account-button">Send code</button>
-<button onclick="{{ switchMode }}" class="account-button-2">{{ switchLabel }}</button>
+<button onClick="{{ sendCode }}" style="width: 100%; flex-shrink: 0; height: 54px; border: 0; border-radius: 27px; background: #101010; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Send code</button>
+<button onClick="{{ switchMode }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">{{ switchLabel }}</button>
 </sc-if>
 
 <sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
-<h3 class="account-heading">Enter your code</h3>
-<p class="account-text">6 digits for {{ phone }}</p>
-<div role="status" class="account-box">Demo: no SMS is sent. Your test code is <strong>{{ code }}</strong></div>
-<div class="otp {{ otpClass }} account-box-2">
-<input type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="6 digit code" value="{{ entered }}" onchange="{{ setEntered }}" class="account-input-2">
-<div aria-hidden="true" class="account-box-3">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">Enter your code</h3>
+<p style="margin: 0; line-height: 22px; color: #55554F">6 digits for {{ phone }}</p>
+<div role="status" style="padding: 14px 16px; border-radius: 18px; background: #FFF9B8; line-height: 22px">Demo: no SMS is sent. Your test code is <strong>{{ code }}</strong></div>
+<div class="otp {{ otpClass }}" style="position: relative; flex-shrink: 0">
+<input type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="6 digit code" value="{{ entered }}" onChange="{{ setEntered }}" style="position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: text">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{ boxes }}" as="box" hint-placeholder-count="6">
 <div class="{{ box.cls }}" style="height: 58px; box-sizing: border-box; border-radius: 14px; border: 2px solid {{ box.border }}; background: {{ box.bg }}; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600">
 <sc-if value="{{ box.filled }}"><span class="pop">{{ box.digit }}</span></sc-if>
@@ -238,46 +391,262 @@
 </sc-for>
 </div>
 </div>
-<p class="account-text-2">Tap the boxes and type. It checks by itself.</p>
-<sc-if value="{{ checking }}" hint-placeholder-val="{{ false }}"><div role="status" class="account-box-4"><span class="account-label"></span>Checking your code</div></sc-if>
-<button onclick="{{ sendCode }}" class="account-button-2">Send a new code</button>
-<button onclick="{{ back }}" class="account-button-2">Change number</button>
+<p style="margin: 0; color: #55554F">Tap the boxes and type. It checks by itself.</p>
+<sc-if value="{{ checking }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 10px; font-weight: 600"><span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 3px solid #101010; border-top-color: #F4E526; animation: spin .7s linear infinite"></span>Checking your code</div></sc-if>
+<button onClick="{{ sendCode }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Send a new code</button>
+<button onClick="{{ back }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Change number</button>
 </sc-if>
 
 <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
-<h3 class="account-heading">Your order</h3>
-<p class="account-text">Verified: {{ phone }}</p>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">Your order</h3>
+<p style="margin: 0; line-height: 22px; color: #55554F">Verified: {{ phone }}</p>
 <div>
-<sc-for list="{{ lines }}" as="line" hint-placeholder-count="1"><div class="account-box-5"><span>{{ line.name }} × {{ line.qty }}</span><span>₦[price]</span></div></sc-for>
-<div class="account-box-6"><span>Subtotal</span><span>₦[total]</span></div>
+<sc-for list="{{ lines }}" as="line" hint-placeholder-count="1"><div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #EDEDE6"><span>{{ line.name }} × {{ line.qty }}</span><span>₦[price]</span></div></sc-for>
+<div style="display: flex; justify-content: space-between; padding-top: 12px; font-size: 18px; font-weight: 600"><span>Subtotal</span><span>₦[total]</span></div>
 </div>
-<label class="account-field">Name for delivery<input type="text" autocomplete="name" value="{{ name }}" onchange="{{ setName }}" class="account-input"></label>
-<label class="account-field">Delivery address<input type="text" autocomplete="street-address" value="{{ address }}" onchange="{{ setAddress }}" class="account-input"></label>
-<label class="account-field">Alternate phone number (optional)<input type="tel" placeholder="0803 000 0000" value="{{ altPhone }}" onchange="{{ setAltPhone }}" class="account-input"></label>
-<a href="{{ waLink }}" target="_blank" rel="noopener" onclick="{{ placeOrder }}" class="account-link">Place order on WhatsApp</a>
+<label style="font-weight: 600">Name for delivery<input type="text" autocomplete="name" value="{{ name }}" onChange="{{ setName }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
+<label style="font-weight: 600">Delivery address<input type="text" autocomplete="street-address" value="{{ address }}" onChange="{{ setAddress }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
+<label style="font-weight: 600">Alternate phone number (optional)<input type="tel" placeholder="0803 000 0000" value="{{ altPhone }}" onChange="{{ setAltPhone }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
+<a href="{{ waLink }}" target="_blank" rel="noopener" onClick="{{ placeOrder }}" style="display: block; flex-shrink: 0; height: 54px; line-height: 54px; text-align: center; border-radius: 27px; background: #101010; color: #FFFFFF; font-size: 15px; font-weight: 600">Place order on WhatsApp</a>
 </sc-if>
 
 <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
-<h3 class="account-heading">Press send in WhatsApp</h3>
-<p role="status" class="account-text">Your order is not placed until you send the message.</p>
-<a href="{{ waLink }}" target="_blank" rel="noopener" class="account-link">Open WhatsApp again</a>
-<button onclick="{{ sent }}" class="account-button-3">I have sent it</button>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">Press send in WhatsApp</h3>
+<p role="status" style="margin: 0; line-height: 22px; color: #55554F">Your order is not placed until you send the message.</p>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="display: block; flex-shrink: 0; height: 54px; line-height: 54px; text-align: center; border-radius: 27px; background: #101010; color: #FFFFFF; font-size: 15px; font-weight: 600">Open WhatsApp again</a>
+<button onClick="{{ sent }}" style="width: 100%; flex-shrink: 0; height: 54px; border: 1px solid #101010; border-radius: 27px; background: #FFFFFF; font: inherit; font-weight: 600; color: #101010; cursor: pointer">I have sent it</button>
 </sc-if>
 
 <sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
-<h3 class="account-heading">{{ greeting }}</h3>
-<p class="account-text">Verified number: {{ phone }}</p>
-<button onclick="{{ closeAll }}" class="account-button">Keep browsing</button>
-<button onclick="{{ signOut }}" class="account-button-2">Sign out</button>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">{{ greeting }}</h3>
+<p style="margin: 0; line-height: 22px; color: #55554F">Verified number: {{ phone }}</p>
+<button onClick="{{ closeAll }}" style="width: 100%; flex-shrink: 0; height: 54px; border: 0; border-radius: 27px; background: #101010; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Keep browsing</button>
+<button onClick="{{ signOut }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Sign out</button>
 </sc-if>
 
-<sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><p role="alert" class="account-text-3">{{ error }}</p></sc-if>
+<sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #B3261E; font-weight: 600">{{ error }}</p></sc-if>
 </aside>
 </div>
 </sc-if>
 </div>
 </template>
+<script>
+class DCLogic{constructor(){this.props={};this.state={}}
+setState(u){Object.assign(this.state,typeof u==='function'?u(this.state):u);this.__render&&this.__render()}}
 
-<script src="script.js"></script>
+class Component extends DCLogic {
+state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, name: '', phone: '', email: '', address: '', altPhone: '', code: '', entered: '', error: '' };
+openAuth(next) {
+this.setState((s) => ({ authOpen: true, cart: false, menu: false, savedOpen: false, next, error: '', step: s.verified ? next : (s.step === 'otp' ? 'otp' : 'details') }));
+}
+sendCode() {
+const { mode, name, phone, email } = this.state;
+let error = '';
+if (mode === 'signup' && !name.trim()) error = 'Enter your name.';
+else if (phone.replace(/\D/g, '').length < 10) error = 'Enter a valid phone number.';
+else if (mode === 'signup' && !/^\S+@\S+\.\S+$/.test(email.trim())) error = 'Enter a valid email.';
+if (error) { this.setState({ error }); return; }
+clearTimeout(this.otpTimer);
+this.setState({ checking: false, bad: false, code: String(Math.floor(100000 + Math.random() * 900000)), entered: '', error: '', step: 'otp' });
+}
+typeCode(e) {
+const digits = e.target.value.replace(/\D/g, '').slice(0, 6);
+clearTimeout(this.otpTimer);
+this.setState({ entered: digits, error: '', bad: false, checking: digits.length === 6 });
+if (digits.length === 6) this.otpTimer = setTimeout(() => this.verify(), 800);
+}
+verify() {
+const { step, entered, code, next } = this.state;
+if (step !== 'otp') return;
+if (entered !== code) { this.setState({ checking: false, bad: true, entered: '', error: 'That code is not correct.' }); return; }
+this.setState({ checking: false, verified: true, step: next, error: '', code: '', entered: '' });
+}
+orderLink() {
+const s = this.state;
+const rows = [
+'New order, S&I Collections',
+'',
+'Name: ' + s.name.trim(),
+'Phone: ' + s.phone.trim(),
+s.altPhone.trim() ? 'Alternate phone: ' + s.altPhone.trim() : null,
+s.email.trim() ? 'Email: ' + s.email.trim() : null,
+'Delivery address: ' + s.address.trim(),
+'',
+'Items:',
+...s.qty.map((q, i) => (q > 0 ? '- Item ' + (i + 1) + ' x ' + q : null)),
+'',
+'Please confirm the price and delivery fee.'
+].filter((r) => r !== null);
+return 'https://wa.me/2347036676981?text=' + encodeURIComponent(rows.join('\n'));
+}
+placeOrder(e) {
+const s = this.state;
+const alt = s.altPhone.replace(/\D/g, '');
+let error = '';
+if (!s.qty.some((q) => q > 0)) error = 'Your cart is empty.';
+else if (!s.name.trim()) error = 'Enter a name for delivery.';
+else if (!s.address.trim()) error = 'Enter a delivery address.';
+else if (s.altPhone.trim() && alt.length < 10) error = 'Enter a valid alternate number.';
+if (error) { if (e) e.preventDefault(); this.setState({ error }); return; }
+setTimeout(() => this.setState({ step: 'done', error: '' }), 0);
+}
+feedbackVals() {
+const { rating = 0, fbText = '', fbName = '', fbNote = '' } = this.state;
+const rows = ['Feedback, S&I Collections', '', rating ? 'Rating: ' + rating + ' out of 5' : null, fbName.trim() ? 'Name: ' + fbName.trim() : null, fbText.trim() ? 'Message: ' + fbText.trim() : null].filter((r) => r !== null);
+const vals = {
+fbText, fbName, fbNote, fbHasNote: fbNote !== '',
+setFbText: (e) => this.setState({ fbText: e.target.value, fbNote: '' }),
+setFbName: (e) => this.setState({ fbName: e.target.value, fbNote: '' }),
+fbLink: 'https://wa.me/2347036676981?text=' + encodeURIComponent(rows.join('\n')),
+sendFeedback: (e) => {
+if (!rating && !fbText.trim()) { if (e) e.preventDefault(); this.setState({ fbNote: 'Pick a star or write a message first.' }); return; }
+setTimeout(() => this.setState({ fbNote: 'Press send in WhatsApp to deliver it.' }), 0);
+}
+};
+[1, 2, 3, 4, 5].forEach((i) => {
+vals['rate' + i] = () => this.setState({ rating: i, fbNote: '' });
+vals['is' + i] = rating === i;
+vals['star' + i] = i <= rating ? '#F4E526' : 'none';
+});
+return vals;
+}
+authVals() {
+const s = this.state;
+const type = (key) => (e) => this.setState({ [key]: e.target.value, error: '' });
+return {
+authOpen: s.authOpen,
+isDetails: s.step === 'details',
+isOtp: s.step === 'otp',
+isReview: s.step === 'review',
+isDone: s.step === 'done',
+isAccount: s.step === 'account',
+isSignup: s.mode === 'signup',
+formTitle: s.mode === 'signup' ? 'Create your account' : 'Welcome back',
+switchLabel: s.mode === 'signup' ? 'I already have an account' : 'Create a new account',
+greeting: s.name.trim() ? 'Hi, ' + s.name.trim() : 'You are signed in',
+name: s.name, phone: s.phone, email: s.email, address: s.address, altPhone: s.altPhone, code: s.code, entered: s.entered,
+error: s.error, hasError: s.error !== '',
+setName: type('name'), setPhone: type('phone'), setEmail: type('email'), setAddress: type('address'), setAltPhone: type('altPhone'), setEntered: (e) => this.typeCode(e),
+checking: s.checking,
+otpClass: s.bad ? 'bad' : '',
+boxes: [0, 1, 2, 3, 4, 5].map((i) => {
+const filled = i < s.entered.length;
+const active = i === s.entered.length;
+return { digit: s.entered[i] || '', filled, active, cls: active ? 'now' : '', border: s.bad ? '#B3261E' : (filled || active ? '#101010' : '#CFCFC6'), bg: filled ? '#FFF27A' : '#FFFFFF' };
+}),
+switchMode: () => this.setState({ mode: s.mode === 'signup' ? 'login' : 'signup', error: '' }),
+sendCode: () => this.sendCode(),
+back: () => { clearTimeout(this.otpTimer); this.setState({ step: 'details', error: '', checking: false, bad: false }); },
+placeOrder: (e) => this.placeOrder(e),
+waLink: this.orderLink(),
+sent: () => this.setState({ qty: [0, 0, 0, 0], authOpen: false, step: 'account' }),
+signOut: () => this.setState({ verified: false, step: 'details', name: '', phone: '', email: '', address: '', altPhone: '', error: '' }),
+openAccount: () => this.openAuth('account'),
+checkout: () => this.openAuth('review')
+};
+}
+setSaved(i, value) {
+this.setState((s) => ({ saved: s.saved.map((v, k) => (k === i ? value : v)) }));
+}
+wishlistVals() {
+const saved = this.state.saved;
+const savedCount = saved.filter(Boolean).length;
+const vals = {
+savedOpen: this.state.savedOpen,
+savedCount,
+noneSaved: savedCount === 0,
+savedLines: saved
+.map((v, i) => ({ on: v, name: 'Item ' + (i + 1), move: () => { this.setQty(i, (q) => q + 1); this.setSaved(i, false); }, remove: () => this.setSaved(i, false) }))
+.filter((l) => l.on),
+toggleSaved: () => this.setState({ savedOpen: !this.state.savedOpen, cart: false, menu: false })
+};
+saved.forEach((v, i) => {
+vals['on' + i] = v;
+vals['fill' + i] = v ? '#F2DF12' : 'none';
+vals['save' + i] = () => this.setSaved(i, !this.state.saved[i]);
+});
+return vals;
+}
+setQty(i, change) {
+this.setState((s) => ({ qty: s.qty.map((q, k) => (k === i ? Math.max(0, change(q)) : q)), checked: false }));
+}
+addItem(i) {
+this.setQty(i, (q) => q + 1);
+this.setState({ cart: true, menu: false, savedOpen: false, authOpen: false });
+}
+renderVals() {
+const lines = this.state.qty
+.map((q, i) => ({ name: 'Item ' + (i + 1), qty: q, more: () => this.setQty(i, (n) => n + 1), less: () => this.setQty(i, (n) => n - 1), remove: () => this.setQty(i, () => 0) }))
+.filter((l) => l.qty > 0);
+const count = this.state.qty.reduce((t, q) => t + q, 0);
+return {
+lines,
+count,
+empty: count === 0,
+filled: count > 0,
+add0: () => this.addItem(0),
+add1: () => this.addItem(1),
+add2: () => this.addItem(2),
+add3: () => this.addItem(3),
+menu: this.state.menu,
+cart: this.state.cart,
+joined: this.state.joined,
+...this.wishlistVals(),
+...this.authVals(),
+...this.feedbackVals(),
+toggleMenu: () => this.setState({ menu: !this.state.menu, cart: false, savedOpen: false }),
+toggleCart: () => this.setState({ cart: !this.state.cart, menu: false, savedOpen: false }),
+closeAll: () => this.setState({ menu: false, cart: false, savedOpen: false, authOpen: false }),
+join: () => this.setState({ joined: true })
+};
+}
+}
+
+(function(){
+const tpl=document.getElementById('dc').content, root=document.getElementById('app');
+let ids=0; const id=n=>n.__id||(n.__id=++ids);
+const HOLE=/\{\{\s*([^}]+?)\s*\}\}/g, ONE=/^\{\{\s*([^}]+?)\s*\}\}$/;
+const get=(s,p)=>p==='true'?true:p==='false'?false:p.split('.').reduce((o,k)=>o==null?o:o[k],s);
+const fill=(t,s)=>t.replace(HOLE,(m,p)=>{const v=get(s,p);return v==null?'':v});
+function build(node,s,path,list){
+  if(node.nodeType===3){list.push({key:id(node)+path,text:fill(node.data,s)});return}
+  if(node.nodeType!==1)return;
+  const tag=node.localName;
+  if(tag==='sc-if'){const m=node.getAttribute('value').match(ONE);if(m&&get(s,m[1]))node.childNodes.forEach(c=>build(c,s,path,list));return}
+  if(tag==='sc-for'){const items=get(s,node.getAttribute('list').match(ONE)[1])||[],as=node.getAttribute('as');
+    items.forEach((it,i)=>node.childNodes.forEach(c=>build(c,{...s,[as]:it},path+'.'+i,list)));return}
+  const v={key:id(node)+path,tag,ns:node.namespaceURI,attrs:[],on:{},kids:[]};
+  for(const a of node.attributes){
+    const m=a.value.match(ONE);
+    if(a.name.startsWith('on')&&m){let e=a.name.slice(2);if(e==='change')e='input';v.on[e]=get(s,m[1]);continue}
+    if(a.name.startsWith('hint-'))continue;
+    v.attrs.push([a.name,m?get(s,m[1]):fill(a.value,s)]);
+  }
+  node.childNodes.forEach(c=>build(c,s,path,v.kids));list.push(v);
+}
+function patch(parent,list){
+  const old=new Map();parent.childNodes.forEach(n=>old.set(n.__k,n));
+  const keep=new Set(list.map(v=>v.key));
+  [...parent.childNodes].forEach(n=>{if(!keep.has(n.__k))n.remove()});
+  list.forEach((v,i)=>{
+    let el=old.get(v.key);
+    if(!el){el=v.tag?document.createElementNS(v.ns,v.tag):document.createTextNode('');el.__k=v.key}
+    if(v.tag){
+      for(const [k,val] of v.attrs){
+        if(k==='value'&&(v.tag==='input'||v.tag==='textarea')){if(el.value!==String(val??''))el.value=val??''}
+        else if(el.getAttribute(k)!==String(val))el.setAttribute(k,val);
+      }
+      el.__h=el.__h||{};
+      for(const e in v.on){if(!(e in el.__h))el.addEventListener(e,ev=>el.__h[e]&&el.__h[e](ev));el.__h[e]=v.on[e]}
+      patch(el,v.kids);
+    }else if(el.data!==v.text)el.data=v.text;
+    if(parent.childNodes[i]!==el)parent.insertBefore(el,parent.childNodes[i]||null);
+  });
+}
+const c=new Component();
+c.__render=()=>{const vals=c.renderVals(),list=[];tpl.childNodes.forEach(n=>build(n,vals,'',list));patch(root,list)};
+c.__render();c.componentDidMount&&c.componentDidMount();
+})();
+</script>
 </body>
 </html>
