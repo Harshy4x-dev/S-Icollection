@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S&amp;I Collections Dark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="dark-website.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Page layout. dark-website.js draws it into #app -->
+<template id="dc">
+<div class="page-box">
+<div class="page-box-2">One store, every style</div>
+<header class="header-header">
+<div class="header-box">S&amp;I COLLECTIONS</div>
+<div role="status">Bag ({{ count }})</div>
+</header>
+<main class="page-main">
+<h1 class="page-headline">WEAR IT YOUR WAY</h1>
+<div data-picture-slot="" class="page-box-3">Banner photo</div>
+<nav aria-label="Categories" class="page-nav"><a href="#new">Cups</a><a href="#new">Chains</a><a href="#new">Watches</a><a href="#new">Bags</a></nav>
+<h2 id="new" class="page-title">JUST DROPPED</h2>
+<div class="page-box-4">
+<div class="page-box-5">
+<div data-picture-slot="" class="page-box-6">Cup photo</div>
+<div class="page-box-7">Ceramic Cup</div>
+<div class="page-box-8">₦[price]</div>
+<button onclick="{{ add }}" class="page-button">Add to Cart</button>
+</div>
+<div class="page-box-5">
+<div data-picture-slot="" class="page-box-6">Chain photo</div>
+<div class="page-box-7">Link Chain</div>
+<div class="page-box-8">₦[price]</div>
+<button onclick="{{ add }}" class="page-button">Add to Cart</button>
+</div>
+<div class="page-box-5">
+<div data-picture-slot="" class="page-box-6">Watch photo</div>
+<div class="page-box-7">Classic Watch</div>
+<div class="page-box-8">₦[price]</div>
+<button onclick="{{ add }}" class="page-button">Add to Cart</button>
+</div>
+<div class="page-box-5">
+<div data-picture-slot="" class="page-box-6">Bag photo</div>
+<div class="page-box-7">Tote Bag</div>
+<div class="page-box-8">₦[price]</div>
+<button onclick="{{ add }}" class="page-button">Add to Cart</button>
+</div>
+</div>
+</main>
+<footer class="footer-footer">[Your Instagram] · [Your WhatsApp] · [Delivery areas]</footer>
+</div>
+</template>
+
+<script src="dark-website.js"></script>
+</body>
+</html>
