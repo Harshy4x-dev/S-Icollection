@@ -16,7 +16,7 @@ module.exports = async function handler(req, res) {
     const profileRef = db.collection("users").doc(user.uid);
     const [profileSnap, ordersSnap, activitySnap] = await Promise.all([
       profileRef.get(),
-      db.collection("orders").where("userId", "==", user.uid).orderBy("createdAt", "desc").limit(20).get(),
+      db.collection("orders").where("userId", "==", user.uid).limit(30).get(),
       profileRef.collection("activities").orderBy("createdAt", "desc").limit(20).get()
     ]);
     const profile = profileSnap.exists ? profileSnap.data() : {};
@@ -30,7 +30,7 @@ module.exports = async function handler(req, res) {
         itemCount: Array.isArray(d.items) ? d.items.reduce((n, item) => n + (Number(item.quantity) || 0), 0) : 0
       };
     });
-    const activities = activitySnap.docs.map((doc) => {
+    orders.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));\n    const activities = activitySnap.docs.map((doc) => {
       const d = doc.data();
       return { id: doc.id, type: d.type || "activity", title: d.title || "Account activity", detail: d.detail || "", createdAt: iso(d.createdAt) };
     });
