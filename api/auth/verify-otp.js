@@ -61,24 +61,31 @@ module.exports = async function handler(req, res) {
         if (e.code === "auth/email-already-exists") return json(res, 409, { error: "An account with this email already exists. Sign in instead." });
         throw e;
       }
-      await db.collection("users").doc(user.uid).set({
+      const profileWrite = db.collection("users").doc(user.uid).set({
         uid: user.uid, email, name: user.displayName || "",
         phone: String(data.phone || "").trim().slice(0, 30),
         createdAt: adminSdk.firestore.FieldValue.serverTimestamp(),
         updatedAt: adminSdk.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
+      const tokenPromise = auth.createCustomToken(user.uid);
+      const [customToken] = await Promise.all([tokenPromise, profileWrite]);
+      return json(res, 200, {
+        ok: true, customToken,
+        user: { uid: user.uid, email: user.email, name: user.displayName || "" }
+      });
     } else {
       user = await auth.getUserByEmail(email);
       if (!user.emailVerified) user = await auth.updateUser(user.uid, { emailVerified: true });
-      await db.collection("users").doc(user.uid).set({
+      const profileWrite = db.collection("users").doc(user.uid).set({
         uid: user.uid, email, lastLoginAt: adminSdk.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
+      const tokenPromise = auth.createCustomToken(user.uid);
+      const [customToken] = await Promise.all([tokenPromise, profileWrite]);
+      return json(res, 200, {
+        ok: true, customToken,
+        user: { uid: user.uid, email: user.email, name: user.displayName || "" }
+      });
     }
-    const customToken = await auth.createCustomToken(user.uid);
-    return json(res, 200, {
-      ok: true, customToken,
-      user: { uid: user.uid, email: user.email, name: user.displayName || "" }
-    });
   } catch (error) {
     console.error("verify-otp error:", error?.message || error);
     return json(res, 500, { error: "We could not verify your code. Please request a new one and try again." });
