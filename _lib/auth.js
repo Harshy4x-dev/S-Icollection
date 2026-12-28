@@ -21,8 +21,8 @@ function emailHash(email) {
 }
 
 function otpHash(email, challengeId, code) {
-  const secret = process.env.OTP_HASH_SECRET || process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
-  if (!secret) throw new Error("OTP hashing secret is not configured.");
+  const secret = process.env.OTP_HASH_SECRET;
+  if (!secret || secret.length < 32) throw new Error("OTP_HASH_SECRET must be configured with at least 32 characters.");
   return crypto.createHmac("sha256", secret).update(email + ":" + challengeId + ":" + code).digest("hex");
 }
 
