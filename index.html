@@ -428,7 +428,31 @@ em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter
 
 <sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
 <h3 style="margin: 0; font-size: 22px; font-weight: 600">{{ greeting }}</h3>
-<p style="margin: 0; line-height: 22px; color: #55554F">Verified number: {{ phone }}</p>
+<p style="margin: 0; line-height: 22px; color: #55554F">{{ email }}</p>
+<div style="padding: 16px; border: 1px solid #D9D9D1; border-radius: 20px; background: #FAFAF6">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h4 style="margin: 0; font-size: 17px">My Orders</h4><span style="font-size: 12px; color: #66665F">{{ orderCount }} orders</span></div>
+<sc-if value="{{ accountLoading }}"><p style="margin: 12px 0 0; color: #66665F">Loading orders…</p></sc-if>
+<sc-if value="{{ noOrders }}"><p style="margin: 12px 0 0; color: #66665F; line-height: 21px">Your orders will appear here after you send an order enquiry.</p></sc-if>
+<sc-for list="{{ orders }}" as="order" hint-placeholder-count="3">
+<div style="padding: 14px 0 4px; border-top: 1px solid #E4E4DC; margin-top: 12px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><strong style="font-size: 13px">{{ order.reference }}</strong><span style="font-size: 11px; color: #6C6C63">{{ order.statusLabel }}</span></div>
+<p style="margin: 6px 0; font-size: 12px; color: #55554F">{{ order.itemCount }} item(s) · {{ order.dateLabel }}</p>
+<p style="margin: 0; font-size: 12px; color: #77776E">Payment: {{ order.paymentLabel }}</p>
+</div>
+</sc-for>
+</div>
+<div style="padding: 16px; border: 1px solid #D9D9D1; border-radius: 20px; background: #FAFAF6">
+<h4 style="margin: 0; font-size: 17px">Recent Activity</h4>
+<sc-if value="{{ noActivities }}"><p style="margin: 12px 0 0; color: #66665F; line-height: 21px">Your account activity will show here.</p></sc-if>
+<sc-for list="{{ activities }}" as="activity" hint-placeholder-count="3">
+<div style="padding: 12px 0 2px; border-top: 1px solid #E4E4DC; margin-top: 10px">
+<strong style="font-size: 13px">{{ activity.title }}</strong>
+<p style="margin: 5px 0 0; font-size: 12px; color: #66665F; line-height: 19px">{{ activity.detail }} · {{ activity.dateLabel }}</p>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ profileError }}"><p role="alert" style="margin: 0; color: #B3261E; font-size: 13px">{{ profileError }}</p></sc-if>
+<button onClick="{{ refreshAccount }}" style="width: 100%; flex-shrink: 0; height: 48px; border: 1px solid #101010; border-radius: 24px; background: #FFFFFF; color: #101010; font: inherit; font-weight: 600; cursor: pointer">Refresh</button>
 <button onClick="{{ closeAll }}" style="width: 100%; flex-shrink: 0; height: 54px; border: 0; border-radius: 27px; background: #101010; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Keep browsing</button>
 <button onClick="{{ signOut }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Sign out</button>
 </sc-if>
@@ -460,13 +484,56 @@ setState(u){Object.assign(this.state,typeof u==='function'?u(this.state):u);this
 class Component extends DCLogic {
 componentDidMount() {
 if (window.firebase && firebase.auth) firebase.auth().onAuthStateChanged((user) => {
-if (user) this.setState({ verified: true, name: user.displayName || this.state.name, email: user.email || this.state.email, step: this.state.authOpen ? this.state.next : 'account' });
+if (user) { this.setState({ verified: true, name: user.displayName || this.state.name, email: user.email || this.state.email, step: this.state.authOpen ? this.state.next : 'account' }); this.loadAccount(); }
 else if (this.state.verified) this.setState({ verified: false, step: 'details' });
 });
 }
-state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, challengeId: '', name: '', phone: '', email: '', address: '', altPhone: '', code: '', entered: '', error: '' };
+state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, challengeId: '', name: '', phone: '', email: '', address: '', altPhone: '', code: '', entered: '', error: '', orders: [], activities: [], accountLoading: false, profileError: '' };
 openAuth(next) {
 this.setState((s) => ({ authOpen: true, cart: false, menu: false, savedOpen: false, next, error: '', step: s.verified ? next : (s.step === 'otp' ? 'otp' : 'details') }));
+}
+async loadAccount() {
+try {
+this.setState({ accountLoading: true, profileError: '' });
+const user = firebase.auth().currentUser;
+if (!user) return;
+const token = await user.getIdToken();
+const response = await fetch('/api/account/profile', { headers: { Authorization: 'Bearer ' + token } });
+const data = await response.json();
+if (!response.ok) throw new Error(data.error || 'Could not load your account.');
+const fmt = (value) => value ? new Date(value).toLocaleString() : 'Just now';
+this.setState({
+name: data.profile?.name || this.state.name, email: data.profile?.email || this.state.email,
+phone: data.profile?.phone || this.state.phone,
+orders: (data.orders || []).map((o) => ({ ...o,
+statusLabel: String(o.status).replace(/_/g, ' '),
+paymentLabel: String(o.paymentStatus).replace(/_/g, ' '),
+dateLabel: fmt(o.createdAt)
+})),
+activities: (data.activities || []).map((a) => ({ ...a, dateLabel: fmt(a.createdAt) })),
+accountLoading: false, profileError: ''
+});
+} catch (error) {
+this.setState({ accountLoading: false, profileError: error.message || 'Could not load your account.' });
+}
+}
+async recordOrder() {
+try {
+const user = firebase.auth().currentUser;
+if (!user) throw new Error('Sign in again before saving this order.');
+const token = await user.getIdToken();
+const items = this.state.qty.map((quantity, i) => ({ name: 'Item ' + (i + 1), quantity })).filter((item) => item.quantity > 0);
+const response = await fetch('/api/orders/create', {
+method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+body: JSON.stringify({ name: this.state.name, phone: this.state.phone, alternatePhone: this.state.altPhone, address: this.state.address, items })
+});
+const data = await response.json();
+if (!response.ok) throw new Error(data.error || 'Could not save your order.');
+this.setState({ qty: [0, 0, 0, 0], step: 'account', profileError: 'Order ' + data.order.reference + ' saved. Awaiting store confirmation.' });
+await this.loadAccount();
+} catch (error) {
+this.setState({ profileError: error.message || 'Could not save your order.' });
+}
 }
 async sendCode() {
 const { mode, name, phone, email } = this.state;
@@ -509,7 +576,7 @@ return;
 }
 if (!window.firebase || !firebase.auth) throw new Error('Sign-in service is not ready. Refresh and try again.');
 await firebase.auth().signInWithCustomToken(data.customToken);
-this.setState({ checking: false, verified: true, name: data.user.name || name, email: data.user.email || email, step: next, error: '', code: '', entered: '', challengeId: '' });
+this.setState({ checking: false, verified: true, name: data.user.name || name, email: data.user.email || email, step: next, error: '', code: '', entered: '', challengeId: '' });\nthis.loadAccount();
 } catch (error) {
 this.setState({ checking: false, error: error.message || 'We could not verify your code. Please try again.' });
 }
@@ -572,7 +639,7 @@ isDetails: s.step === 'details',
 isOtp: s.step === 'otp',
 isReview: s.step === 'review',
 isDone: s.step === 'done',
-isAccount: s.step === 'account',
+isAccount: s.step === 'account',\naccountLoading: s.accountLoading, profileError: s.profileError, orders: s.orders, activities: s.activities, orderCount: s.orders.length, noOrders: !s.accountLoading && s.orders.length === 0, noActivities: s.activities.length === 0,
 isSignup: s.mode === 'signup',
 formTitle: s.mode === 'signup' ? 'Create your account' : 'Welcome back',
 switchLabel: s.mode === 'signup' ? 'I already have an account' : 'Create a new account',
@@ -592,9 +659,9 @@ sendCode: () => this.sendCode(),
 back: () => { clearTimeout(this.otpTimer); this.setState({ step: 'details', challengeId: '', error: '', checking: false, bad: false }); },
 placeOrder: (e) => this.placeOrder(e),
 waLink: this.orderLink(),
-sent: () => this.setState({ qty: [0, 0, 0, 0], authOpen: false, step: 'account' }),
+sent: () => this.recordOrder(),
 signOut: () => { if (window.firebase && firebase.auth) firebase.auth().signOut(); this.setState({ verified: false, challengeId: '', step: 'details', name: '', phone: '', email: '', address: '', altPhone: '', error: '' }); },
-openAccount: () => this.openAuth('account'),
+refreshAccount: () => this.loadAccount(),\nopenAccount: () => this.openAuth('account'),
 checkout: () => this.openAuth('review')
 };
 }
