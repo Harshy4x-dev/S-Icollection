@@ -497,14 +497,28 @@ setState(u){Object.assign(this.state,typeof u==='function'?u(this.state):u);if(!
 
 class Component extends DCLogic {
 componentDidMount() {
-if (window.firebase && firebase.auth) firebase.auth().onAuthStateChanged((user) => {
-if (user) {
- if (!user.emailVerified && this.state.step !== 'otp') { this.setState({ verified: false }); return; }
- this.setState({ verified: !!user.emailVerified, name: user.displayName || this.state.name, email: user.email || this.state.email, step: this.state.step === 'otp' ? 'otp' : (this.state.authOpen ? this.state.next : 'account') });
- if (user.emailVerified) this.loadAccount();
+if (window.firebase && firebase.auth) {
+ firebase.auth().onAuthStateChanged((user) => {
+  if (user) {
+   if (!user.emailVerified && this.state.step !== 'otp') { this.setState({ verified: false }); return; }
+   this.setState({ verified: !!user.emailVerified, name: user.displayName || this.state.name, email: user.email || this.state.email, step: this.state.step === 'otp' ? 'otp' : (this.state.authOpen ? this.state.next : 'account') });
+   if (user.emailVerified) this.loadAccount();
+  } else if (this.state.verified) this.setState({ verified: false, step: 'details' });
+ });
+ firebase.auth().getRedirectResult().then((result) => {
+  if (!result || !result.user) return;
+  const user = result.user;
+  if (!user.emailVerified) {
+   this.setState({ verified: false, authOpen: true, mode: 'login', step: 'details', error: 'Please use a verified Google account to continue.' });
+   return;
+  }
+  this.setState({ verified: true, authOpen: true, mode: 'login', next: 'account', step: 'account', name: user.displayName || this.state.name, email: user.email || this.state.email, error: '' });
+  this.loadAccount();
+ }).catch((error) => {
+  const code = error && error.code ? ' (' + error.code + ')' : '';
+  this.setState({ authOpen: true, mode: 'login', step: 'details', error: (error && error.message ? error.message : 'Google sign-in could not be completed.') + code });
+ });
 }
-else if (this.state.verified) this.setState({ verified: false, step: 'details' });
-});
 }
 state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, challengeId: '', name: '', phone: '', email: '', password: '', address: '', altPhone: '', code: '', entered: '', error: '', orders: [], activities: [], accountLoading: false, orderSaving: false, profileError: '', trackingOrder: null, trackingEvents: [], trackingLoading: false, trackingError: '' };
 openAuth(next) {
