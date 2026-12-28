@@ -402,7 +402,7 @@ em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter
 </div>
 
 <sc-if value="{{ checking }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 10px; font-weight: 600"><span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 3px solid #101010; border-top-color: #F4E526; animation: spin .7s linear infinite"></span>Checking your code</div></sc-if>
-<p style="margin:0;color:#55554F;font-size:13px">The code expires in 10 minutes. You can request a new code if needed.</p>
+<p style="margin:0;color:#55554F;font-size:13px">The code expires in 10 minutes.</p><button onClick="{{ resendVerification }}" style="height:44px;flex-shrink:0;border:1px solid #DDDDD5;border-radius:22px;background:#FFFFFF;font:inherit;font-weight:600;color:#101010;cursor:pointer">Resend code</button>
 <button onClick="{{ back }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Back</button>
 </sc-if>
 
@@ -652,6 +652,25 @@ async verify() {
    this.loadAccount();
  } catch (error) { this.setState({ checking: false, error: error.message || 'We could not verify your email.' }); }
 }
+async resendVerification() {
+ const user = firebase.auth().currentUser;
+ if (!user) { this.setState({ error: 'Sign in again before requesting another code.' }); return; }
+ this.setState({ checking: true, error: '' });
+ try {
+   const token = await user.getIdToken();
+   const response = await fetch('/api/auth/resend-verification', {
+     method: 'POST',
+     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+     credentials: 'same-origin',
+     cache: 'no-store'
+   });
+   const data = await response.json();
+   if (!response.ok) throw new Error(data.error || 'Could not send a new code.');
+   this.setState({ checking: false, challengeId: data.challengeId, entered: '', bad: false, error: data.message || 'A new code has been sent.' });
+ } catch (error) {
+   this.setState({ checking: false, error: error.message || 'Could not send a new code.' });
+ }
+}
 async forgotPassword() {
  const email = String(this.state.email || '').trim();
  if (!/^\S+@\S+\.\S+$/.test(email)) { this.setState({ error: 'Enter your email address first.' }); return; }
@@ -745,7 +764,7 @@ const active = i === s.entered.length;
 return { digit: s.entered[i] || '', filled, active, cls: active ? 'now' : '', border: s.bad ? '#B3261E' : (filled || active ? '#101010' : '#CFCFC6'), bg: filled ? '#FFF27A' : '#FFFFFF' };
 }),
 switchMode: () => this.setState({ mode: s.mode === 'signup' ? 'login' : 'signup', error: '' }),
-sendCode: () => this.sendCode(), forgotPassword: () => this.forgotPassword(), googleLogin: () => this.googleLogin(),
+sendCode: () => this.sendCode(), resendVerification: () => this.resendVerification(), forgotPassword: () => this.forgotPassword(), googleLogin: () => this.googleLogin(),
 back: () => { clearTimeout(this.otpTimer); this.setState({ step: 'details', challengeId: '', error: '', checking: false, bad: false }); },
 placeOrder: (e) => this.placeOrder(e),
 waLink: this.orderLink(),
