@@ -502,7 +502,7 @@ if (window.firebase && firebase.auth) {
   if (user) {
    if (!user.emailVerified && this.state.step !== 'otp') { this.setState({ verified: false }); return; }
    this.setState({ verified: !!user.emailVerified, name: user.displayName || this.state.name, email: user.email || this.state.email, step: this.state.step === 'otp' ? 'otp' : (this.state.authOpen ? this.state.next : 'account') });
-   if (user.emailVerified) this.loadAccount();
+   if (user.emailVerified) this.syncSession(user).catch(error => this.setState({ profileError: error.message || 'Could not prepare your account.' }));
   } else if (this.state.verified) this.setState({ verified: false, step: 'details' });
  });
  firebase.auth().getRedirectResult().then((result) => {
@@ -513,7 +513,7 @@ if (window.firebase && firebase.auth) {
    return;
   }
   this.setState({ verified: true, authOpen: true, mode: 'login', next: 'account', step: 'account', name: user.displayName || this.state.name, email: user.email || this.state.email, error: '' });
-  this.loadAccount();
+  this.syncSession(user).catch(error => this.setState({ error: error.message || 'Could not finish setting up your account.' }));
  }).catch((error) => {
   const code = error && error.code ? ' (' + error.code + ')' : '';
   this.setState({ authOpen: true, mode: 'login', step: 'details', error: (error && error.message ? error.message : 'Google sign-in could not be completed.') + code });
@@ -523,6 +523,17 @@ if (window.firebase && firebase.auth) {
 state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, challengeId: '', name: '', phone: '', email: '', password: '', address: '', altPhone: '', code: '', entered: '', error: '', orders: [], activities: [], accountLoading: false, orderSaving: false, profileError: '', trackingOrder: null, trackingEvents: [], trackingLoading: false, trackingError: '' };
 openAuth(next) {
 this.setState((s) => ({ authOpen: true, cart: false, menu: false, savedOpen: false, next, error: '', step: s.verified ? next : (s.step === 'otp' ? 'otp' : 'details') }));
+}
+async syncSession(user) {
+ if (this.sessionSync) return this.sessionSync;
+ this.sessionSync = (async () => {
+  const token = await user.getIdToken(true);
+  const response = await fetch('/api/auth/session', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token } });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || 'Could not create your S&I account profile.');
+  await this.loadAccount();
+ })();
+ try { await this.sessionSync; } finally { this.sessionSync = null; }
 }
 async loadAccount() {
 try {
