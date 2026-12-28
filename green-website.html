@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S&amp;I Collections</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap">
+<link rel="stylesheet" href="green-website.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Page layout. green-website.js draws it into #app -->
+<template id="dc">
+<div class="page-box">
+<header class="header-header">
+<div class="header-box">S&amp;I Collections</div>
+<nav aria-label="Main" class="header-nav"><a href="#new">Unisex</a><a href="#new">Women</a><a href="#new">Men</a><a href="#about">About</a></nav>
+<div role="status" class="header-box-2">Cart ({{ count }})</div>
+</header>
+<main class="page-main">
+<section class="hero-section">
+<div class="hero-box">
+<h1 class="hero-headline">Made for everyone</h1>
+<p class="hero-text">Cups, chains, watches and bags, picked to suit anyone.</p>
+<a href="#new" class="hero-link">Shop now</a>
+</div>
+<div data-picture-slot="" class="hero-box-2">Banner photo</div>
+</section>
+<section class="hero-section-2">
+<a href="#new" class="hero-link-2">Cups</a>
+<a href="#new" class="hero-link-2">Chains</a>
+<a href="#new" class="hero-link-2">Watches</a>
+<a href="#new" class="hero-link-2">Bags</a>
+</section>
+<h2 id="new" class="page-title">New In</h2>
+<section class="hero-section-3">
+<div class="hero-box-3">
+<div data-picture-slot="" class="hero-box-4">Cup photo</div>
+<div class="hero-box-5">Ceramic Cup</div>
+<div class="hero-box-6">₦[price]</div>
+<button onclick="{{ add }}" class="hero-button">Add to Cart</button>
+</div>
+<div class="hero-box-3">
+<div data-picture-slot="" class="hero-box-4">Chain photo</div>
+<div class="hero-box-5">Link Chain</div>
+<div class="hero-box-6">₦[price]</div>
+<button onclick="{{ add }}" class="hero-button">Add to Cart</button>
+</div>
+<div class="hero-box-3">
+<div data-picture-slot="" class="hero-box-4">Watch photo</div>
+<div class="hero-box-5">Classic Watch</div>
+<div class="hero-box-6">₦[price]</div>
+<button onclick="{{ add }}" class="hero-button">Add to Cart</button>
+</div>
+<div class="hero-box-3">
+<div data-picture-slot="" class="hero-box-4">Bag photo</div>
+<div class="hero-box-5">Tote Bag</div>
+<div class="hero-box-6">₦[price]</div>
+<button onclick="{{ add }}" class="hero-button">Add to Cart</button>
+</div>
+</section>
+</main>
+<footer id="about" class="footer-footer">
+<div class="footer-box">
+<div class="footer-box-2">S&amp;I Collections</div>
+<div class="footer-box-3">[Your Instagram] · [Your WhatsApp] · [Delivery areas]</div>
+</div>
+</footer>
+</div>
+</template>
+
+<script src="green-website.js"></script>
+</body>
+</html>
