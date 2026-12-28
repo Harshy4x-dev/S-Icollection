@@ -494,7 +494,7 @@ typeCode(e) {
 const digits = e.target.value.replace(/\D/g, '').slice(0, 6);
 clearTimeout(this.otpTimer);
 this.setState({ entered: digits, error: '', bad: false, checking: digits.length === 6 });
-if (digits.length === 6) this.otpTimer = setTimeout(() => this.verify(), 500);
+if (digits.length === 6) this.otpTimer = setTimeout(() => this.verify(), 100);
 }
 async verify() {
 const { step, entered, next, email, mode, challengeId, name, phone } = this.state;
