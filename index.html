@@ -438,8 +438,22 @@ em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter
 <div style="display: flex; justify-content: space-between; gap: 8px"><strong style="font-size: 13px">{{ order.reference }}</strong><span style="font-size: 11px; color: #6C6C63">{{ order.statusLabel }}</span></div>
 <p style="margin: 6px 0; font-size: 12px; color: #55554F">{{ order.itemCount }} item(s) · {{ order.dateLabel }}</p>
 <p style="margin: 0; font-size: 12px; color: #77776E">Payment: {{ order.paymentLabel }}</p>
+<button onClick="{{ order.track }}" style="margin-top: 10px; padding: 8px 14px; border: 1px solid #101010; border-radius: 18px; background: #FFFFFF; color: #101010; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Track order</button>
 </div>
 </sc-for>
+<sc-if value="{{ isTracking }}">
+<div style="margin-top: 14px; padding: 14px; border: 1px solid #BDBDB2; border-radius: 16px; background: #FFFFFF">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><strong style="font-size: 14px">Tracking · {{ trackingOrder.reference }}</strong><button onClick="{{ closeTracking }}" aria-label="Close tracking" style="border: 0; background: none; font: inherit; font-size: 20px; cursor: pointer">×</button></div>
+<sc-if value="{{ trackingLoading }}"><p style="font-size: 12px; color: #66665F">Loading tracking…</p></sc-if>
+<sc-for list="{{ trackingEvents }}" as="event" hint-placeholder-count="3">
+<div style="display: flex; gap: 10px; padding-top: 13px">
+<span aria-hidden="true" style="width: 10px; height: 10px; flex: 0 0 10px; margin-top: 4px; border-radius: 50%; background: #101010"></span>
+<div><strong style="font-size: 12px; text-transform: capitalize">{{ event.statusLabel }}</strong><p style="margin: 4px 0; font-size: 12px; color: #55554F">{{ event.note }}</p><span style="font-size: 11px; color: #77776E">{{ event.dateLabel }}</span></div>
+</div>
+</sc-for>
+<sc-if value="{{ trackingError }}"><p role="alert" style="font-size: 12px; color: #B3261E">{{ trackingError }}</p></sc-if>
+</div>
+</sc-if>
 </div>
 <div style="padding: 16px; border: 1px solid #D9D9D1; border-radius: 20px; background: #FAFAF6">
 <h4 style="margin: 0; font-size: 17px">Recent Activity</h4>
@@ -488,7 +502,7 @@ if (user) { this.setState({ verified: true, name: user.displayName || this.state
 else if (this.state.verified) this.setState({ verified: false, step: 'details' });
 });
 }
-state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, challengeId: '', name: '', phone: '', email: '', address: '', altPhone: '', code: '', entered: '', error: '', orders: [], activities: [], accountLoading: false, orderSaving: false, profileError: '' };
+state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, challengeId: '', name: '', phone: '', email: '', address: '', altPhone: '', code: '', entered: '', error: '', orders: [], activities: [], accountLoading: false, orderSaving: false, profileError: '', trackingOrder: null, trackingEvents: [], trackingLoading: false, trackingError: '' };
 openAuth(next) {
 this.setState((s) => ({ authOpen: true, cart: false, menu: false, savedOpen: false, next, error: '', step: s.verified ? next : (s.step === 'otp' ? 'otp' : 'details') }));
 }
@@ -535,6 +549,27 @@ this.setState({ qty: [0, 0, 0, 0], step: 'account', orderSaving: false, profileE
 await this.loadAccount();
 } catch (error) {
 this.setState({ orderSaving: false, profileError: error.message || 'Could not save your order.' });
+}
+}
+async loadTracking(reference) {
+try {
+this.setState({ trackingLoading: true, trackingError: '', trackingOrder: null, trackingEvents: [] });
+const user = firebase.auth().currentUser;
+if (!user) throw new Error('Sign in again to track this order.');
+const token = await user.getIdToken();
+const response = await fetch('/api/orders/tracking?reference=' + encodeURIComponent(reference), { headers: { Authorization: 'Bearer ' + token } });
+const data = await response.json();
+if (!response.ok) throw new Error(data.error || 'Could not load tracking.');
+const fmt = (value) => value ? new Date(value).toLocaleString() : 'Recently updated';
+this.setState({
+trackingOrder: data.order,
+trackingEvents: (data.order.history || []).map((event) => ({
+...event, statusLabel: String(event.status).replace(/_/g, ' '), dateLabel: fmt(event.createdAt)
+})),
+trackingLoading: false, trackingError: ''
+});
+} catch (error) {
+this.setState({ trackingLoading: false, trackingError: error.message || 'Could not load tracking.' });
 }
 }
 async sendCode() {
@@ -643,7 +678,7 @@ isOtp: s.step === 'otp',
 isReview: s.step === 'review',
 isDone: s.step === 'done',
 isAccount: s.step === 'account',
-accountLoading: s.accountLoading, profileError: s.profileError, orders: s.orders, activities: s.activities, orderCount: s.orders.length, noOrders: !s.accountLoading && s.orders.length === 0, noActivities: s.activities.length === 0,
+accountLoading: s.accountLoading, profileError: s.profileError, orders: s.orders, activities: s.activities, orderCount: s.orders.length, noOrders: !s.accountLoading && s.orders.length === 0, noActivities: s.activities.length === 0,\nisTracking: !!s.trackingOrder, trackingOrder: s.trackingOrder, trackingEvents: s.trackingEvents, trackingLoading: s.trackingLoading, trackingError: s.trackingError, closeTracking: () => this.setState({ trackingOrder: null, trackingEvents: [], trackingError: '' }),
 isSignup: s.mode === 'signup',
 formTitle: s.mode === 'signup' ? 'Create your account' : 'Welcome back',
 switchLabel: s.mode === 'signup' ? 'I already have an account' : 'Create a new account',
