@@ -13,7 +13,7 @@
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
-const firebaseConfig={apiKey:"AIzaSyD-8b1xQ3Qm9YfQpV4m1sI6cX7nZ2aB5cD",authDomain:"fir-icollection.firebaseapp.com",projectId:"fir-icollection",appId:"1:000000000000:web:0000000000000000000000"};
+const firebaseConfig={apiKey:"AIzaSyCi2r6tA8wQQBOHq1fj3Mr25fRl5KxksHc",authDomain:"fir-icollection.firebaseapp.com",projectId:"fir-icollection",storageBucket:"fir-icollection.firebasestorage.app",messagingSenderId:"694214511785",appId:"1:694214511785:web:d12b492f83eb9b30ef2db8",measurementId:"G-KGMW7M4D19"};
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth();let user=null,token="",tab="overview",orders=[],products=[];
 const $=s=>document.querySelector(s),money=n=>"₦"+Number(n||0).toLocaleString("en-NG");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
