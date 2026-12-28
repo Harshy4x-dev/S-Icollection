@@ -462,9 +462,9 @@ this.setState((s) => ({ authOpen: true, cart: false, menu: false, savedOpen: fal
 async sendCode() {
 const { mode, name, phone, email } = this.state;
 let error = '';
-if (!/^\\S+@\\S+\\.\\S+$/.test(email.trim())) error = 'Enter a valid email address.';
+if (!/^\S+@\S+\.\S+$/.test(email.trim())) error = 'Enter a valid email address.';
 else if (mode === 'signup' && !name.trim()) error = 'Enter your full name.';
-else if (mode === 'signup' && phone.replace(/\\D/g, '').length < 10) error = 'Enter a valid phone number.';
+else if (mode === 'signup' && phone.replace(/\D/g, '').length < 10) error = 'Enter a valid phone number.';
 if (error) { this.setState({ error }); return; }
 clearTimeout(this.otpTimer);
 this.setState({ checking: true, bad: false, entered: '', error: '' });
@@ -482,7 +482,7 @@ this.setState({ checking: false, error: 'Connection problem. Please try again.' 
 }
 }
 typeCode(e) {
-const digits = e.target.value.replace(/\\D/g, '').slice(0, 6);
+const digits = e.target.value.replace(/\D/g, '').slice(0, 6);
 clearTimeout(this.otpTimer);
 this.setState({ entered: digits, error: '', bad: false, checking: digits.length === 6 });
 if (digits.length === 6) this.otpTimer = setTimeout(() => this.verify(), 500);
