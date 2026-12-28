@@ -43,6 +43,7 @@
   }
   nav.addEventListener("click", event => {
     if (event.target !== button) return;
+    event.stopPropagation();
     active = true;
     nav.querySelectorAll("[data-tab]").forEach(item => item.classList.toggle("on", item === button));
     render(auth.currentUser);
