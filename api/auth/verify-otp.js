@@ -88,7 +88,7 @@ module.exports = async function handler(req, res) {
         uid: user.uid, email, lastLoginAt: adminSdk.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
       const tokenPromise = auth.createCustomToken(user.uid);
-      const [customToken] = await Promise.all([tokenPromise, profileWrite]);
+      const [customToken] = await Promise.all([tokenPromise, profileWrite, activityWrite]);
       return json(res, 200, {
         ok: true, customToken,
         user: { uid: user.uid, email: user.email, name: user.displayName || "" }
