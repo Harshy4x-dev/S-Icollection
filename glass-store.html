@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S&amp;I Collections Store</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="glass-store.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Page layout. glass-store.js draws it into #app -->
+<template id="dc">
+<div class="page-box">
+<div aria-hidden="true" class="page-box-2">
+<div class="page-box-3">
+<div class="page-box-4"></div>
+<div class="page-box-5">S&amp;I collections</div>
+<div class="page-box-6"><div class="page-box-7"></div></div>
+</div>
+</div>
+<header class="header-header">
+<div class="glass header-box">
+<div class="header-box-2">S&amp;I collections</div>
+<nav aria-label="Main" class="header-nav"><a href="#shop">Shop</a><a href="#gifts">Gifts</a><a href="#help">Help</a></nav>
+<button onclick="{{ toggle }}" aria-expanded="{{ open }}" class="header-button">Cart {{ count }}</button>
+</div>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<div class="glass header-box-3">
+<sc-if value="{{ empty }}"><p class="header-text">Your cart is empty.</p></sc-if>
+<sc-for list="{{ lines }}" as="line">
+<div class="header-box-4"><span>{{ line.name }} × {{ line.qty }}</span><button onclick="{{ line.remove }}" class="header-button-2">Remove</button></div>
+</sc-for>
+<sc-if value="{{ filled }}"><button onclick="{{ order }}" class="header-button-3">Checkout on WhatsApp</button></sc-if>
+<sc-if value="{{ ordered }}"><p role="status" class="header-text-2">Demo only: no order was sent.</p></sc-if>
+</div>
+</sc-if>
+</header>
+<main>
+<section class="hero-section">
+<div class="hero-box">
+<div class="hero-box-2">New season</div>
+<h1 class="hero-headline">Less, but lovely.</h1>
+<p class="hero-text">Cups, chains, watches and bags for everyone.</p>
+<a href="#shop" class="hero-link">Shop the collection</a>
+</div>
+<div class="hero-box-3">
+<div aria-hidden="true" class="hero-box-4"></div>
+<div class="glass hero-box-5"><div data-picture-slot="" class="hero-box-6">Banner photo</div></div>
+</div>
+</section>
+<section id="shop" class="shop-section">
+<h2 class="shop-title">The collection</h2>
+<div class="shop-box">
+<button onclick="{{ pickAll }}" aria-pressed="{{ onAll }}" style="height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid #E7E7E0; background: {{ bgAll }}; font: inherit; color: #111111; cursor: pointer">All</button>
+<button onclick="{{ pickCups }}" aria-pressed="{{ onCups }}" style="height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid #E7E7E0; background: {{ bgCups }}; font: inherit; color: #111111; cursor: pointer">Cups</button>
+<button onclick="{{ pickChains }}" aria-pressed="{{ onChains }}" style="height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid #E7E7E0; background: {{ bgChains }}; font: inherit; color: #111111; cursor: pointer">Chains</button>
+<button onclick="{{ pickWatches }}" aria-pressed="{{ onWatches }}" style="height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid #E7E7E0; background: {{ bgWatches }}; font: inherit; color: #111111; cursor: pointer">Watches</button>
+<button onclick="{{ pickBags }}" aria-pressed="{{ onBags }}" style="height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid #E7E7E0; background: {{ bgBags }}; font: inherit; color: #111111; cursor: pointer">Bags</button>
+</div>
+<div class="shop-box-2">
+<sc-if value="{{ showCups }}" hint-placeholder-val="{{ true }}">
+<article class="glass shop-article">
+<div data-picture-slot="" class="shop-box-3">Ceramic Cup photo</div>
+<h3 class="shop-heading">Ceramic Cup</h3>
+<div class="shop-box-4">₦[price]</div>
+<button class="glass shop-button" onclick="{{ add0 }}">Add to Cart</button>
+</article>
+</sc-if>
+<sc-if value="{{ showChains }}" hint-placeholder-val="{{ true }}">
+<article class="glass shop-article">
+<div data-picture-slot="" class="shop-box-3">Link Chain photo</div>
+<h3 class="shop-heading">Link Chain</h3>
+<div class="shop-box-4">₦[price]</div>
+<button class="glass shop-button" onclick="{{ add1 }}">Add to Cart</button>
+</article>
+</sc-if>
+<sc-if value="{{ showWatches }}" hint-placeholder-val="{{ true }}">
+<article class="glass shop-article">
+<div data-picture-slot="" class="shop-box-3">Classic Watch photo</div>
+<h3 class="shop-heading">Classic Watch</h3>
+<div class="shop-box-4">₦[price]</div>
+<button class="glass shop-button" onclick="{{ add2 }}">Add to Cart</button>
+</article>
+</sc-if>
+<sc-if value="{{ showBags }}" hint-placeholder-val="{{ true }}">
+<article class="glass shop-article">
+<div data-picture-slot="" class="shop-box-3">Tote Bag photo</div>
+<h3 class="shop-heading">Tote Bag</h3>
+<div class="shop-box-4">₦[price]</div>
+<button class="glass shop-button" onclick="{{ add3 }}">Add to Cart</button>
+</article>
+</sc-if>
+<sc-if value="{{ showCups }}" hint-placeholder-val="{{ true }}">
+<article class="glass shop-article">
+<div data-picture-slot="" class="shop-box-3">Travel Tumbler photo</div>
+<h3 class="shop-heading">Travel Tumbler</h3>
+<div class="shop-box-4">₦[price]</div>
+<button class="glass shop-button" onclick="{{ add4 }}">Add to Cart</button>
+</article>
+</sc-if>
+<sc-if value="{{ showChains }}" hint-placeholder-val="{{ true }}">
+<article class="glass shop-article">
+<div data-picture-slot="" class="shop-box-3">Rope Chain photo</div>
+<h3 class="shop-heading">Rope Chain</h3>
+<div class="shop-box-4">₦[price]</div>
+<button class="glass shop-button" onclick="{{ add5 }}">Add to Cart</button>
+</article>
+</sc-if>
+<sc-if value="{{ showWatches }}" hint-placeholder-val="{{ true }}">
+<article class="glass shop-article">
+<div data-picture-slot="" class="shop-box-3">Slim Watch photo</div>
+<h3 class="shop-heading">Slim Watch</h3>
+<div class="shop-box-4">₦[price]</div>
+<button class="glass shop-button" onclick="{{ add6 }}">Add to Cart</button>
+</article>
+</sc-if>
+<sc-if value="{{ showBags }}" hint-placeholder-val="{{ true }}">
+<article class="glass shop-article">
+<div data-picture-slot="" class="shop-box-3">Crossbody Bag photo</div>
+<h3 class="shop-heading">Crossbody Bag</h3>
+<div class="shop-box-4">₦[price]</div>
+<button class="glass shop-button" onclick="{{ add7 }}">Add to Cart</button>
+</article>
+</sc-if>
+</div>
+</section>
+<section id="gifts" class="shop-section">
+<div class="gifts-box">
+<div class="gifts-box-2"><h2 class="gifts-title">Make it a gift.</h2><p class="gifts-text">Pair a cup with a chain or a watch with a bag, wrapped for someone special.</p></div>
+<div data-picture-slot="" class="gifts-box-3">Gift set photo</div>
+</div>
+</section>
+<section class="hero-section-2">
+<div class="glass hero-box-7"><div class="hero-box-8">1</div><h3 class="hero-heading">Pick</h3><p class="hero-text-2">Choose a piece you love.</p></div>
+<div class="glass hero-box-7"><div class="hero-box-8">2</div><h3 class="hero-heading">Order</h3><p class="hero-text-2">Confirm your cart and delivery details.</p></div>
+<div class="glass hero-box-7"><div class="hero-box-8">3</div><h3 class="hero-heading">Receive</h3><p class="hero-text-2">It arrives packed and ready to gift.</p></div>
+</section>
+<section id="help" class="help-section">
+<h2 class="help-title">Good to know</h2>
+<details class="help-details"><summary class="help-summary">How long does delivery take?</summary><p class="help-text">[Your delivery times and areas]</p></details>
+<details class="help-details"><summary class="help-summary">How do I pay?</summary><p class="help-text">[Your payment options]</p></details>
+<details class="help-details"><summary class="help-summary">Can I return an item?</summary><p class="help-text">[Your return policy]</p></details>
+</section>
+</main>
+<footer class="footer-footer">
+<div class="footer-box">S&amp;I collections</div>
+<div>[Your Instagram] · [Your WhatsApp] · [Your email]</div>
+</footer>
+</div>
+</template>
+
+<script src="glass-store.js"></script>
+</body>
+</html>
