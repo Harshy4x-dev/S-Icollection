@@ -375,13 +375,13 @@ em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter
 
 <sc-if value="{{ isDetails }}" hint-placeholder-val="{{ true }}">
 <h3 style="margin: 0; font-size: 22px; font-weight: 600">{{ formTitle }}</h3>
-<p style="margin: 0; line-height: 22px; color: #55554F">We will email you a secure six-digit sign-in code.</p>
+<p style="margin: 0; line-height: 22px; color: #55554F">{{ formIntro }}</p>
 <sc-if value="{{ isSignup }}"><label style="font-weight: 600">Full name<input type="text" autocomplete="name" value="{{ name }}" onChange="{{ setName }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
 </sc-if>
-<label style="font-weight: 600">Email address<input type="email" autocomplete="email" placeholder="you@example.com" value="{{ email }}" onChange="{{ setEmail }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
+<label style="font-weight: 600">Email address<input type="email" autocomplete="email" placeholder="you@example.com" value="{{ email }}" onChange="{{ setEmail }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label><label style="font-weight: 600">Password<input type="password" autocomplete="current-password" value="{{ password }}" onChange="{{ setPassword }}" placeholder="At least 8 characters" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
 <sc-if value="{{ isSignup }}"><label style="font-weight: 600">Phone number<input type="tel" autocomplete="tel" placeholder="0803 000 0000" value="{{ phone }}" onChange="{{ setPhone }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
 </sc-if>
-<button onClick="{{ sendCode }}" style="width: 100%; flex-shrink: 0; height: 54px; border: 0; border-radius: 27px; background: #101010; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Send code</button>
+<button onClick="{{ sendCode }}" style="width: 100%; flex-shrink: 0; height: 54px; border: 0; border-radius: 27px; background: #101010; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ submitLabel }}</button><sc-if value="{{ isLogin }}"><button onClick="{{ forgotPassword }}" style="height: 40px; border: 0; background: none; font: inherit; text-decoration: underline; color: #55554F; cursor: pointer">Forgot password?</button></sc-if><button onClick="{{ googleLogin }}" style="height: 50px; border: 1px solid #DDDDD5; border-radius: 25px; background: #FFFFFF; font: inherit; font-weight: 600; color: #101010; cursor: pointer">Continue with Google</button>
 <button onClick="{{ switchMode }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">{{ switchLabel }}</button>
 </sc-if>
 
@@ -502,7 +502,7 @@ if (user) { this.setState({ verified: true, name: user.displayName || this.state
 else if (this.state.verified) this.setState({ verified: false, step: 'details' });
 });
 }
-state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, challengeId: '', name: '', phone: '', email: '', address: '', altPhone: '', code: '', entered: '', error: '', orders: [], activities: [], accountLoading: false, orderSaving: false, profileError: '', trackingOrder: null, trackingEvents: [], trackingLoading: false, trackingError: '' };
+state = { menu: false, cart: false, joined: false, qty: [0, 0, 0, 0], checked: false, savedOpen: false, saved: [false, false, false, false], authOpen: false, step: 'details', mode: 'signup', next: 'account', verified: false, challengeId: '', name: '', phone: '', email: '', password: '', address: '', altPhone: '', code: '', entered: '', error: '', orders: [], activities: [], accountLoading: false, orderSaving: false, profileError: '', trackingOrder: null, trackingEvents: [], trackingLoading: false, trackingError: '' };
 openAuth(next) {
 this.setState((s) => ({ authOpen: true, cart: false, menu: false, savedOpen: false, next, error: '', step: s.verified ? next : (s.step === 'otp' ? 'otp' : 'details') }));
 }
@@ -573,26 +573,24 @@ this.setState({ trackingLoading: false, trackingError: error.message || 'Could n
 }
 }
 async sendCode() {
-const { mode, name, phone, email } = this.state;
-let error = '';
-if (!/^\S+@\S+\.\S+$/.test(email.trim())) error = 'Enter a valid email address.';
-else if (mode === 'signup' && !name.trim()) error = 'Enter your full name.';
-else if (mode === 'signup' && phone.replace(/\D/g, '').length < 10) error = 'Enter a valid phone number.';
-if (error) { this.setState({ error }); return; }
-clearTimeout(this.otpTimer);
-this.setState({ checking: true, bad: false, entered: '', error: '' });
-try {
-const response = await fetch('/api/auth/send-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode, name, phone, email }) });
-const data = await response.json();
-if (!response.ok) {
-const wait = data.retryAfter ? ' Try again in ' + data.retryAfter + ' seconds.' : '';
-this.setState({ checking: false, error: (data.error || 'Could not send your code.') + wait });
-return;
-}
-this.setState({ checking: false, challengeId: data.challengeId, entered: '', error: '', step: 'otp' });
-} catch (_) {
-this.setState({ checking: false, error: 'Connection problem. Please try again.' });
-}
+ const { mode, name, phone, email, password } = this.state;
+ let error = '';
+ if (!/^\S+@\S+\.\S+$/.test(email.trim())) error = 'Enter a valid email address.';
+ else if (password.length < 8) error = 'Use a password with at least 8 characters.';
+ else if (mode === 'signup' && !name.trim()) error = 'Enter your full name.';
+ else if (mode === 'signup' && phone.replace(/\D/g, '').length < 10) error = 'Enter a valid phone number.';
+ if (error) { this.setState({ error }); return; }
+ this.setState({ checking: true, error: '' });
+ try {
+   const endpoint = mode === 'signup' ? '/api/auth/signup' : '/api/auth/password-login';
+   const payload = mode === 'signup' ? { name, phone, email, password } : { email, password };
+   const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+   const data = await response.json();
+   if (!response.ok) throw new Error(data.error || 'Could not continue.');
+   await firebase.auth().signInWithCustomToken(data.customToken);
+   if (mode === 'signup') this.setState({ checking: false, challengeId: data.challengeId, entered: '', step: 'otp', error: '' });
+   else { this.setState({ checking: false, verified: true, name: data.user.name || '', email: data.user.email || email, password: '', step: this.state.next, error: '' }); this.loadAccount(); }
+ } catch (error) { this.setState({ checking: false, error: error.message || 'Please try again.' }); }
 }
 typeCode(e) {
 const digits = e.target.value.replace(/\D/g, '').slice(0, 6);
@@ -601,23 +599,37 @@ this.setState({ entered: digits, error: '', bad: false, checking: digits.length 
 if (digits.length === 6) this.otpTimer = setTimeout(() => this.verify(), 100);
 }
 async verify() {
-const { step, entered, next, email, mode, challengeId, name, phone } = this.state;
-if (step !== 'otp' || entered.length !== 6 || !challengeId) return;
-this.setState({ checking: true, error: '', bad: false });
-try {
-const response = await fetch('/api/auth/verify-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, code: entered, challengeId, mode, name, phone }) });
-const data = await response.json();
-if (!response.ok) {
-this.setState({ checking: false, bad: true, entered: '', error: data.error || 'That code could not be verified.' });
-return;
+ const { step, entered, next, challengeId } = this.state;
+ if (step !== 'otp' || entered.length !== 6 || !challengeId) return;
+ this.setState({ checking: true, error: '', bad: false });
+ try {
+   const user = firebase.auth().currentUser;
+   if (!user) throw new Error('Sign in again to verify your email.');
+   const token = await user.getIdToken();
+   const response = await fetch('/api/auth/verify-email-code', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ code: entered, challengeId }) });
+   const data = await response.json();
+   if (!response.ok) { this.setState({ checking: false, bad: true, entered: '', error: data.error || 'That code could not be verified.' }); return; }
+   await firebase.auth().signInWithCustomToken(data.customToken);
+   this.setState({ checking: false, verified: true, password: '', step: next, error: '', entered: '', challengeId: '' });
+   this.loadAccount();
+ } catch (error) { this.setState({ checking: false, error: error.message || 'We could not verify your email.' }); }
 }
-if (!window.firebase || !firebase.auth) throw new Error('Sign-in service is not ready. Refresh and try again.');
-await firebase.auth().signInWithCustomToken(data.customToken);
-this.setState({ checking: false, verified: true, name: data.user.name || name, email: data.user.email || email, step: next, error: '', code: '', entered: '', challengeId: '' });
-this.loadAccount();
-} catch (error) {
-this.setState({ checking: false, error: error.message || 'We could not verify your code. Please try again.' });
+async forgotPassword() {
+ const email = String(this.state.email || '').trim();
+ if (!/^\S+@\S+\.\S+$/.test(email)) { this.setState({ error: 'Enter your email address first.' }); return; }
+ this.setState({ checking: true, error: '' });
+ try {
+   const response = await fetch('/api/auth/forgot-password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+   const data = await response.json();
+   if (!response.ok) throw new Error(data.error || 'Could not send the reset email.');
+   this.setState({ checking: false, error: data.message || 'Check your inbox for a reset link.' });
+ } catch (error) { this.setState({ checking: false, error: error.message || 'Could not send the reset email.' }); }
 }
+async googleLogin() {
+ try {
+   const provider = new firebase.auth.GoogleAuthProvider();
+   await firebase.auth().signInWithRedirect(provider);
+ } catch (error) { this.setState({ error: error.message || 'Google sign-in is unavailable.' }); }
 }
 orderLink() {
 const s = this.state;
@@ -680,13 +692,13 @@ isDone: s.step === 'done',
 isAccount: s.step === 'account',
 accountLoading: s.accountLoading, profileError: s.profileError, orders: s.orders, activities: s.activities, orderCount: s.orders.length, noOrders: !s.accountLoading && s.orders.length === 0, noActivities: s.activities.length === 0,
 isTracking: !!s.trackingOrder, trackingOrder: s.trackingOrder, trackingEvents: s.trackingEvents, trackingLoading: s.trackingLoading, trackingError: s.trackingError, closeTracking: () => this.setState({ trackingOrder: null, trackingEvents: [], trackingError: '' }),
-isSignup: s.mode === 'signup',
+isSignup: s.mode === 'signup', isLogin: s.mode === 'login', formIntro: s.mode === 'signup' ? 'Create your account with a password. Verify your email once.' : 'Sign in securely with your password.', submitLabel: s.mode === 'signup' ? 'Create account' : 'Sign in',
 formTitle: s.mode === 'signup' ? 'Create your account' : 'Welcome back',
 switchLabel: s.mode === 'signup' ? 'I already have an account' : 'Create a new account',
 greeting: s.name.trim() ? 'Hi, ' + s.name.trim() : 'You are signed in',
-name: s.name, phone: s.phone, email: s.email, address: s.address, altPhone: s.altPhone, code: s.code, entered: s.entered,
+name: s.name, phone: s.phone, email: s.email, password: s.password, address: s.address, altPhone: s.altPhone, code: s.code, entered: s.entered,
 error: s.error, hasError: s.error !== '',
-setName: type('name'), setPhone: type('phone'), setEmail: type('email'), setAddress: type('address'), setAltPhone: type('altPhone'), setEntered: (e) => this.typeCode(e),
+setName: type('name'), setPhone: type('phone'), setEmail: type('email'), setPassword: type('password'), setAddress: type('address'), setAltPhone: type('altPhone'), setEntered: (e) => this.typeCode(e),
 checking: s.checking,
 otpClass: s.bad ? 'bad' : '',
 boxes: [0, 1, 2, 3, 4, 5].map((i) => {
@@ -695,7 +707,7 @@ const active = i === s.entered.length;
 return { digit: s.entered[i] || '', filled, active, cls: active ? 'now' : '', border: s.bad ? '#B3261E' : (filled || active ? '#101010' : '#CFCFC6'), bg: filled ? '#FFF27A' : '#FFFFFF' };
 }),
 switchMode: () => this.setState({ mode: s.mode === 'signup' ? 'login' : 'signup', error: '' }),
-sendCode: () => this.sendCode(),
+sendCode: () => this.sendCode(), forgotPassword: () => this.forgotPassword(), googleLogin: () => this.googleLogin(),
 back: () => { clearTimeout(this.otpTimer); this.setState({ step: 'details', challengeId: '', error: '', checking: false, bad: false }); },
 placeOrder: (e) => this.placeOrder(e),
 waLink: this.orderLink(),
