@@ -522,7 +522,7 @@ phone: data.profile?.phone || this.state.phone,
 orders: (data.orders || []).map((o) => ({ ...o,
 statusLabel: String(o.status).replace(/_/g, ' '),
 paymentLabel: String(o.paymentStatus).replace(/_/g, ' '),
-dateLabel: fmt(o.createdAt)
+dateLabel: fmt(o.createdAt), track: () => this.loadTracking(o.reference)
 })),
 activities: (data.activities || []).map((a) => ({ ...a, dateLabel: fmt(a.createdAt) })),
 accountLoading: false, profileError: ''
