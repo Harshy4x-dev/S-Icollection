@@ -493,7 +493,7 @@ firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() =>
 </script>
 <script>
 class DCLogic{constructor(){this.props={};this.state={}}
-setState(u){Object.assign(this.state,typeof u==='function'?u(this.state):u);this.__render&&this.__render()}}
+setState(u){Object.assign(this.state,typeof u==='function'?u(this.state):u);if(!this.__render||this.__renderQueued)return;this.__renderQueued=true;requestAnimationFrame(()=>{this.__renderQueued=false;this.__render&&this.__render()})}}
 
 class Component extends DCLogic {
 componentDidMount() {
