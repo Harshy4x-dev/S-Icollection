@@ -1,0 +1,11 @@
+{
+  "name": "si-collection-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "S&I Collection storefront with secure email OTP authentication",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "resend": "^4.0.0"
+  }
+}
