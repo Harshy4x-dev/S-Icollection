@@ -2,9 +2,18 @@ const crypto = require("crypto");
 const { getAdmin, getDb, emailHash, json, sameOrigin } = require("../../_lib/auth");
 
 const API_KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyCi2r6tA8wQQBOHq1fj3Mr25fRl5KxksHc";
-const WINDOW_MS = 15 * 60 * 1000;
-const LOCK_MS = 15 * 60 * 1000;
-const MAX_FAILURES = 5;
+const WINDOW_MS = 24 * 60 * 60 * 1000;
+const LOCKOUT_STEPS = [
+  { attempts: 20, duration: 30 * 60 * 1000 },
+  { attempts: 15, duration: 15 * 60 * 1000 },
+  { attempts: 10, duration: 5 * 60 * 1000 },
+  { attempts: 5, duration: 60 * 1000 }
+];
+
+function lockoutDuration(failures) {
+  const step = LOCKOUT_STEPS.find((item) => failures >= item.attempts);
+  return step ? step.duration : 0;
+}
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return json(res, 405, { error: "Method not allowed." });
@@ -50,12 +59,13 @@ module.exports = async function handler(req, res) {
         const ec = e.windowStart > now - WINDOW_MS ? (Number(e.failures) || 0) : 0;
         const pc = p.windowStart > now - WINDOW_MS ? (Number(p.failures) || 0) : 0;
         const nextE = ec + 1, nextP = pc + 1;
-        const lockUntil = nextE >= MAX_FAILURES || nextP >= MAX_FAILURES ? now + LOCK_MS : 0;
+        const duration = Math.max(lockoutDuration(nextE), lockoutDuration(nextP));
+        const lockUntil = duration ? now + duration : 0;
         tx.set(emailRef, { windowStart: ec ? e.windowStart : now, failures: nextE, lockUntil, updatedAt: now });
         tx.set(ipRef, { windowStart: pc ? p.windowStart : now, failures: nextP, lockUntil, updatedAt: now });
         lockNow = !!lockUntil;
       });
-      return json(res, lockNow ? 429 : 401, { error: lockNow ? "Too many failed attempts. Try again in 15 minutes." : "Email or password is incorrect." });
+      return json(res, lockNow ? 429 : 401, { error: lockNow ? "Too many failed attempts. Your sign-in is temporarily locked. Please try again after the displayed wait." : "Email or password is incorrect." });
     }
 
     const auth = getAdmin().auth();
