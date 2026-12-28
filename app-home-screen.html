@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Home</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap">
+<link rel="stylesheet" href="app-home-screen.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Page layout. app-home-screen.js draws it into #app -->
+<template id="dc">
+<div class="page-box">
+<div class="page-box-2">
+
+<label class="page-field">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input type="search" aria-label="Search" placeholder="Search products" class="page-input">
+</label>
+
+<div class="page-box-3">
+<button class="page-button">Unisex</button>
+<button class="page-button-2">Men</button>
+<button class="page-button-2">Women</button>
+</div>
+
+<div class="page-box-4">
+<button class="page-button-3">Cups</button>
+<button class="page-button-3">Chains</button>
+<button class="page-button-3">Watches</button>
+<button class="page-button-3">Bags</button>
+</div>
+
+<div class="page-box-5">
+<div class="page-box-6">
+<h1 class="page-headline">Made for everyone</h1>
+<a href="#new" class="page-link">Shop now</a>
+</div>
+<div data-picture-slot="" class="page-box-7">Banner photo</div>
+</div>
+
+<h2 id="new" class="page-title">New In</h2>
+
+<div class="page-box-8">
+
+<div class="page-box-9">
+<div data-picture-slot="" class="page-box-10">Cup photo</div>
+<div class="page-box-11">Ceramic Cup</div>
+<div class="page-box-12">₦[price]</div>
+<button class="page-button-4">Add to Cart</button>
+</div>
+
+<div class="page-box-13">
+<div data-picture-slot="" class="page-box-10">Chain photo</div>
+<span class="page-label">Sale</span>
+<div class="page-box-11">Link Chain</div>
+<div class="page-box-12">₦[price]</div>
+<button class="page-button-4">Add to Cart</button>
+</div>
+
+<div class="page-box-9">
+<div data-picture-slot="" class="page-box-10">Watch photo</div>
+<div class="page-box-11">Classic Watch</div>
+<div class="page-box-12">₦[price]</div>
+<button class="page-button-4">Add to Cart</button>
+</div>
+
+<div class="page-box-9">
+<div data-picture-slot="" class="page-box-10">Bag photo</div>
+<div class="page-box-11">Tote Bag</div>
+<div class="page-box-12">₦[price]</div>
+<button class="page-button-4">Add to Cart</button>
+</div>
+
+</div>
+</div>
+
+<nav aria-label="Main" class="page-nav">
+<button aria-current="page" class="page-button-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"></path></svg>Home</button>
+<button class="page-button-6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path></svg>Shop</button>
+<button class="page-button-6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"></path></svg>Saved</button>
+<button class="page-button-6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"></path></svg>Cart</button>
+</nav>
+</div>
+</template>
+
+<script src="app-home-screen.js"></script>
+</body>
+</html>
