@@ -1,0 +1,78 @@
+/* S&I Collections */
+
+/* General styles and animations */
+body{margin:0}
+a{color:#111111;text-decoration:none}a:hover{color:#55554F}
+@keyframes wave{to{transform:rotate(360deg)}}
+@keyframes rise{from{transform:translateY(130px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+/* Sections */
+#app .page-box {
+  width: 390px;
+  height: 844px;
+  background: #FFFFFF;
+  color: #111111;
+  font-family: Manrope, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+
+#app .page-box-2 {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #FAFAF7;
+  box-shadow: inset 0 2px 3px #FFFFFF, inset 0 -12px 24px rgba(17,17,17,0.07), 0 0 0 1px rgba(17,17,17,0.08), 0 18px 40px rgba(17,17,17,0.10);
+}
+
+#app .page-box-3 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 180px;
+  height: 180px;
+  animation: rise 2.4s ease-out;
+}
+
+#app .page-box-4 {
+  position: absolute;
+  left: -90px;
+  top: 80px;
+  width: 360px;
+  height: 360px;
+  border-radius: 44%;
+  background: #F9EE5A;
+  animation: wave 6s linear infinite;
+}
+
+#app .page-box-5 {
+  position: absolute;
+  left: 34px;
+  top: 18px;
+  width: 70px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.75);
+  transform: rotate(-28deg);
+}
+
+#app .page-box-6 {
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+
+#app .page-link {
+  line-height: 48px;
+  padding: 0 36px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(17,17,17,0.08), 0 10px 30px rgba(17,17,17,0.08);
+}
