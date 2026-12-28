@@ -16,8 +16,8 @@ module.exports = async function handler(req, res) {
     const email = String(body.email || "").trim().toLowerCase();
     const name = String(body.name || "").trim().slice(0, 100);
     const phone = String(body.phone || "").trim().slice(0, 30);
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return json(res, 400, { error: "Enter a valid email address." });
-    if (mode === "signup" && (!name || phone.replace(/\\D/g, "").length < 10)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(res, 400, { error: "Enter a valid email address." });
+    if (mode === "signup" && (!name || phone.replace(/\D/g, "").length < 10)) {
       return json(res, 400, { error: "Enter your full name and a valid phone number." });
     }
 
@@ -70,7 +70,7 @@ module.exports = async function handler(req, res) {
     if (rateError) return json(res, rateError.status, rateError);
 
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const firstName = name ? escapeHtml(name.split(/\\s+/)[0]) : "there";
+    const firstName = name ? escapeHtml(name.split(/\s+/)[0]) : "there";
     const result = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL || "S&I Collection <otp@paxora.icu>",
       to: [email],
