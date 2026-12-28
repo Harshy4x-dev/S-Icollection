@@ -38,6 +38,14 @@ function json(res, status, payload) {
   res.status(status).json(payload);
 }
 
+async function requireUser(req) {
+  const header = String(req.headers.authorization || "");
+  const match = header.match(/^Bearer (.+)$/i);
+  if (!match) throw Object.assign(new Error("Sign in required."), { statusCode: 401 });
+  const decoded = await getAdmin().auth().verifyIdToken(match[1], true);
+  return decoded;
+}
+
 function sameOrigin(req) {
   const origin = req.headers.origin;
   if (!origin) return true;
@@ -48,4 +56,4 @@ function sameOrigin(req) {
   }
 }
 
-module.exports = { getAdmin, getDb, emailHash, otpHash, safeEqual, json, sameOrigin };
+module.exports = { getAdmin, getDb, emailHash, otpHash, safeEqual, json, sameOrigin, requireUser };
