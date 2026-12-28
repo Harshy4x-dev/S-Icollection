@@ -128,3 +128,5 @@ module.exports = async function handler(req, res) {
     return json(res, 500, { error: "We could not create your account right now." });
   }
 };
+
+module.exports.verificationEmail = verificationEmail;
