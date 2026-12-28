@@ -60,7 +60,7 @@ module.exports = async function handler(req, res) {
 
     const auth = getAdmin().auth();
     const user = await auth.getUser(result.localId);
-    if (!user.emailVerified) return json(res, 403, { error: "Verify your email before signing in. Check your inbox for the verification link." });
+    if (!user.emailVerified) return json(res, 403, { error: "Verify your email before signing in. Request a new six-digit code from the verification screen." });
 
     await db.runTransaction(async (tx) => {
       tx.delete(emailRef);
