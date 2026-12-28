@@ -402,7 +402,7 @@ em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter
 </div>
 
 <sc-if value="{{ checking }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 10px; font-weight: 600"><span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 3px solid #101010; border-top-color: #F4E526; animation: spin .7s linear infinite"></span>Checking your code</div></sc-if>
-<button onClick="{{ sendCode }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Resend code</button>
+<p style="margin:0;color:#55554F;font-size:13px">The code expires in 10 minutes. You can request a new code if needed.</p>
 <button onClick="{{ back }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Back</button>
 </sc-if>
 
@@ -498,7 +498,11 @@ setState(u){Object.assign(this.state,typeof u==='function'?u(this.state):u);this
 class Component extends DCLogic {
 componentDidMount() {
 if (window.firebase && firebase.auth) firebase.auth().onAuthStateChanged((user) => {
-if (user) { this.setState({ verified: true, name: user.displayName || this.state.name, email: user.email || this.state.email, step: this.state.authOpen ? this.state.next : 'account' }); this.loadAccount(); }
+if (user) {
+ if (!user.emailVerified && this.state.step !== 'otp') { this.setState({ verified: false }); return; }
+ this.setState({ verified: !!user.emailVerified, name: user.displayName || this.state.name, email: user.email || this.state.email, step: this.state.step === 'otp' ? 'otp' : (this.state.authOpen ? this.state.next : 'account') });
+ if (user.emailVerified) this.loadAccount();
+}
 else if (this.state.verified) this.setState({ verified: false, step: 'details' });
 });
 }
