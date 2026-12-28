@@ -61,6 +61,10 @@ module.exports = async function handler(req, res) {
         if (e.code === "auth/email-already-exists") return json(res, 409, { error: "An account with this email already exists. Sign in instead." });
         throw e;
       }
+      const activityWrite = db.collection("users").doc(user.uid).collection("activities").add({
+        type: "account_created", title: "Account created", detail: "Your S&I Collection account is ready.",
+        createdAt: adminSdk.firestore.FieldValue.serverTimestamp()
+      });
       const profileWrite = db.collection("users").doc(user.uid).set({
         uid: user.uid, email, name: user.displayName || "",
         phone: String(data.phone || "").trim().slice(0, 30),
@@ -68,7 +72,7 @@ module.exports = async function handler(req, res) {
         updatedAt: adminSdk.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
       const tokenPromise = auth.createCustomToken(user.uid);
-      const [customToken] = await Promise.all([tokenPromise, profileWrite]);
+      const [customToken] = await Promise.all([tokenPromise, profileWrite, activityWrite]);
       return json(res, 200, {
         ok: true, customToken,
         user: { uid: user.uid, email: user.email, name: user.displayName || "" }
@@ -76,6 +80,10 @@ module.exports = async function handler(req, res) {
     } else {
       user = await auth.getUserByEmail(email);
       if (!user.emailVerified) user = await auth.updateUser(user.uid, { emailVerified: true });
+      const activityWrite = db.collection("users").doc(user.uid).collection("activities").add({
+        type: "sign_in", title: "Signed in", detail: "You signed in to your account.",
+        createdAt: adminSdk.firestore.FieldValue.serverTimestamp()
+      });
       const profileWrite = db.collection("users").doc(user.uid).set({
         uid: user.uid, email, lastLoginAt: adminSdk.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
