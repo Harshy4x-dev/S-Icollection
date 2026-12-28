@@ -41,13 +41,22 @@ em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter
 @keyframes splash{0%,75%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @keyframes fill{from{width:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Faster entry and clearer category/product tiles */
+.four .tile{border:1px solid rgba(16,16,16,.22);box-shadow:0 12px 28px rgba(16,16,16,.12)}
+.four .tile:focus-visible{outline:3px solid #101010;outline-offset:4px}
+.glass{border-color:rgba(16,16,16,.16);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 12px 28px rgba(16,16,16,.12)}
+#new .glass{background:#F1F0E8;border:1px solid #B9B8AC;box-shadow:0 10px 24px rgba(16,16,16,.12)}
+#new .glass>div:first-child{background:linear-gradient(135deg,#D8D7CC 0%,#F7EC4A 48%,#B8B7AA 100%)!important;color:#101010!important;font-weight:700!important}
+@media(max-width:719px){.four{gap:10px}.four .tile{border-radius:22px}}
+
 </style>
 </head>
 <body>
 <div id="app">
 <div style="position: relative; background: #FFFFFF; color: #101010; font-family: Manrope, sans-serif; font-size: 14px">
 
-<div aria-hidden="true" style="position: absolute; z-index: 20; left: 0; top: 0; right: 0; height: 100%; background: #FFFFFF; opacity: 0; visibility: hidden; pointer-events: none; animation: splash 2.2s ease">
+<div aria-hidden="true" style="position: absolute; z-index: 20; left: 0; top: 0; right: 0; height: 100%; background: #FFFFFF; opacity: 0; visibility: hidden; pointer-events: none; animation: splash .45s ease">
 <div style="height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px">
 <svg width="150" height="106" viewBox="20 20 170 120" fill="none" stroke-width="14" aria-hidden="true" style="flex-shrink: 0"><circle cx="80" cy="80" r="45" stroke="#101010"></circle><circle cx="130" cy="80" r="45" stroke="#EFE01C"></circle><path d="M89.36 35.98A45 45 0 0 1 117.31 54.84" stroke="#FFFFFF" stroke-width="21"></path><path d="M80 35A45 45 0 0 1 121.72 63.14" stroke="#101010"></path><path d="M120.64 124.02A45 45 0 0 1 92.69 105.16" stroke="#FFFFFF" stroke-width="21"></path><path d="M128.43 124.97A45 45 0 0 1 88.89 98.30" stroke="#EFE01C"></path></svg>
 <div style="font-size: 34px; font-weight: 300; letter-spacing: -0.02em">S&amp;I <em>collections</em></div>
@@ -372,14 +381,14 @@ em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter
 <label style="font-weight: 600">Email address<input type="email" autocomplete="email" placeholder="you@example.com" value="{{ email }}" onChange="{{ setEmail }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
 <sc-if value="{{ isSignup }}"><label style="font-weight: 600">Phone number<input type="tel" autocomplete="tel" placeholder="0803 000 0000" value="{{ phone }}" onChange="{{ setPhone }}" style="width: 100%; height: 52px; box-sizing: border-box; margin-top: 6px; padding: 0 18px; border: 1px solid #DDDDD5; border-radius: 26px; background: #FFFFFF; font: inherit; font-size: 16px; color: #101010; font-weight: 400"></label>
 </sc-if>
-<button onClick="{{ sendCode }}" style="width: 100%; flex-shrink: 0; height: 54px; border: 0; border-radius: 27px; background: #101010; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Email me a code</button>
+<button onClick="{{ sendCode }}" style="width: 100%; flex-shrink: 0; height: 54px; border: 0; border-radius: 27px; background: #101010; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Send code</button>
 <button onClick="{{ switchMode }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">{{ switchLabel }}</button>
 </sc-if>
 
 <sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
-<h3 style="margin: 0; font-size: 22px; font-weight: 600">Enter your code</h3>
-<p style="margin: 0; line-height: 22px; color: #55554F">6 digits sent to {{ email }}</p>
-<div role="status" style="padding: 14px 16px; border-radius: 18px; background: #FFF9B8; line-height: 22px">Check your inbox for your S&I Collection verification code. It expires in 10 minutes.</div>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">Enter code</h3>
+
+
 <div class="otp {{ otpClass }}" style="position: relative; flex-shrink: 0">
 <input type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="6 digit code" value="{{ entered }}" onChange="{{ setEntered }}" style="position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: text">
 <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
@@ -391,10 +400,10 @@ em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter
 </sc-for>
 </div>
 </div>
-<p style="margin: 0; color: #55554F">Enter the code from your email. It checks automatically.</p>
+
 <sc-if value="{{ checking }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 10px; font-weight: 600"><span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 3px solid #101010; border-top-color: #F4E526; animation: spin .7s linear infinite"></span>Checking your code</div></sc-if>
-<button onClick="{{ sendCode }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Send a new code</button>
-<button onClick="{{ back }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Change number</button>
+<button onClick="{{ sendCode }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Resend code</button>
+<button onClick="{{ back }}" style="height: 44px; flex-shrink: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #101010; cursor: pointer">Back</button>
 </sc-if>
 
 <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
